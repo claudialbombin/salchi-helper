@@ -17,17 +17,29 @@ APP_NAME="Salchi"
 BUNDLE_ID="com.claudia.salchi"
 APP="$APP_NAME.app"
 
+# Universal app: one build per processor (Apple silicon and Intel), joined by lipo below.
+ARCHS=(arm64 x86_64)
+
+# Builds every architecture. Returns non-zero if any of them fails.
+build_all() {
+  for arch in "${ARCHS[@]}"; do
+    swift build -c release --triple "$arch-apple-macosx13.0" || return 1
+  done
+}
+
 # A moved folder leaves the build cache pointing at the old path: clean it and retry.
-if ! swift build -c release; then
+if ! build_all; then
   echo "Cleaning the build cache and retrying…"
   rm -rf .build
-  swift build -c release
+  build_all
 fi
 
 # Assemble the bundle by hand: SwiftPM builds a bare executable, not an .app.
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/Salchi "$APP/Contents/MacOS/Salchi"
+BINARIES=()
+for arch in "${ARCHS[@]}"; do BINARIES+=(".build/$arch-apple-macosx/release/Salchi"); done
+lipo -create "${BINARIES[@]}" -output "$APP/Contents/MacOS/Salchi"
 cp Resources/Salchi.icns "$APP/Contents/Resources/Salchi.icns"
 # Translations, shared with the Windows and Linux app (see ../locales).
 mkdir -p "$APP/Contents/Resources/locales"

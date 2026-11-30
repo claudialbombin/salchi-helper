@@ -70,7 +70,8 @@ xcode-select --install   # once
 
 The script:
 
-1. compiles the Swift package in release mode (and cleans the build cache if the folder was moved),
+1. compiles the Swift package in release mode for Apple silicon and for Intel, and joins both into one universal
+   app (it cleans the build cache if the folder was moved),
 2. wraps the binary into an `.app` bundle with its icon and `Info.plist`,
 3. signs it ad hoc, so it runs on this Mac,
 4. saves a shareable `Salchi-mac.zip` next to it,
