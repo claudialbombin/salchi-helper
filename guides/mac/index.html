@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salchi for Mac · salchi</title>
+<meta name="description" content="How to install Salchi on Mac and choose where to keep your tasks.">
+<link rel="icon" href="../../Desktop/build/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Josefin+Sans:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="home" href="../../" data-i18n="g.home" data-i18n-aria="g.homeAria" aria-label="Back to the Salchi page">← salchi</a>
+  <div class="links">
+    <a href="https://github.com/claudialbombin/salchi-helper">GitHub</a>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <img src="../../assets/mac.svg" data-i18n-alt="mac.imgAlt" alt="Salchi floating over a Mac desktop, with its counter in the menu bar">
+  <h1 data-i18n="mac.title">Salchi for Mac</h1>
+  <p data-i18n="mac.subtitle">A native macOS app, for Apple silicon and Intel. macOS 13 or later.</p>
+  <div class="dl">
+    <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip" data-i18n="mac.download">Download Salchi-mac.zip</a>
+  </div>
+  <nav class="systems" aria-label="Guides">
+    <a href="../mac/" aria-current="page">🍎 Mac</a>
+    <a href="../windows/">🪟 Windows</a>
+    <a href="../linux/">🐧 Linux</a>
+  </nav>
+</section>
+
+<h2 id="install" data-i18n="g.install">📥 Install</h2>
+<ol>
+  <li data-i18n="mac.step1">Download <b>Salchi-mac.zip</b>, double-click it and drag <b>Salchi</b> to <b>Applications</b>.</li>
+  <li data-i18n="mac.step2">Open it. The first time, macOS blocks apps from unidentified developers: go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once.</li>
+  <li data-i18n="mac.step3">Salchi appears in the bottom-right corner, with a <code>🐕</code> in the menu bar. Turn on <b>Open at login</b> in ⚙️ settings if you want it every day.</li>
+</ol>
+<p class="callout" data-i18n="mac.build"><b>Have the source code?</b> In the repository's <code>Mac</code> folder, run <code>./build_app.sh</code>: it creates <code>Salchi.app</code> and a copy to share, <code>Salchi-mac.zip</code>.</p>
+
+<h2 id="first-run" data-i18n="g.first">👋 The first time it opens</h2>
+<p data-i18n="g.firstIntro">Salchi asks two things, and you can change both later in ⚙️ settings:</p>
+<ol>
+  <li data-i18n="g.firstLang"><b>Your language.</b> It speaks 46, and yours is already selected.</li>
+  <li data-i18n="g.firstWhere"><b>Where to keep your tasks:</b></li>
+</ol>
+<div class="paths">
+  <a class="path" href="#local"><b data-i18n="g.pathLocal">💾 On this computer</b><span data-i18n="g.pathLocalText">No accounts, no setup: start right away. Your tasks stay here.</span></a>
+  <a class="path" href="#notion"><b data-i18n="g.pathNotion">☁️ In Notion</b><span data-i18n="g.pathNotionText">The same list on all your computers and your phone. About 3 minutes to connect, once.</span></a>
+</div>
+
+<h2 id="local" data-i18n="g.local">💾 Tasks on this computer</h2>
+<p data-i18n="g.localText">Choose <b>On this computer</b> and you are done: type in <b>jot something down…</b> and press <kbd>Enter</kbd>. No accounts, nothing to set up, and nothing leaves your computer.</p>
+<p data-i18n="mac.localWhere">Your tasks are saved in <code>~/Library/Application Support/Salchi/tasks.json</code>.</p>
+<p data-i18n="g.localCal"><b>Google Calendar:</b> right-click a task with a date → <b>Add to Google Calendar</b>. Your browser opens the event already filled in (title, day and time): just press <b>Save</b>. Automatic syncing needs Notion, because something has to run in the cloud while your computer is off.</p>
+
+<h2 id="notion" data-i18n="g.notion">☁️ Tasks in Notion</h2>
+<p data-i18n="g.notionIntro">Choose <b>In Notion</b> and Salchi opens its ⚙️ settings to connect it (once, about 3 minutes):</p>
+<ol>
+  <li data-i18n="mac.notionToken">Go to <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a> → <b>New integration</b>. Choose <b>Internal</b>, name it <i>Salchi</i> and copy the token (it starts with <code>ntn_</code>).</li>
+  <li data-i18n="mac.notionDb">Pick the Notion database for your tasks: if you already use Salchi on Windows or Linux, open the <i>Salchi</i> list it created inside your page; if you are starting fresh, create a database with a title column called <b>Tarea</b> and a checkbox called <b>Hecho</b> (Salchi adds the date columns by itself).</li>
+  <li data-i18n="mac.notionShare">On that database: <b>••• → Connections</b> → add your <i>Salchi</i> integration, and copy its link (<b>••• → Copy link</b>).</li>
+  <li data-i18n="mac.notionPaste">In Salchi, paste the <b>token</b> and, in <b>Database ID or link</b>, the link. Press <b>Connect</b>. The token is kept in your Mac's Keychain.</li>
+</ol>
+<p class="callout" data-i18n="g.notionSecond"><b>Another computer?</b> Paste <b>the same token and the same link</b>. Salchi finds the list that already exists and both computers share it: what you add on one shows up on the other within about 20 seconds.</p>
+<p data-i18n="g.notionCal"><b>Google Calendar:</b> set up the <a href="https://github.com/claudialbombin/salchi-helper/tree/main/GoogleCalendar">small script</a> once (about 3 minutes). From then on, every task with a date appears in a <i>Salchi 🐕</i> calendar, moves when you change the date and disappears when you tick it off. It runs on Google's servers, so it keeps working while your computer is off.</p>
+
+<h2 id="use" data-i18n="g.use">🐕 Using Salchi</h2>
+<dl class="uses">
+  <dt data-i18n="g.useHover">Hover the dog</dt><dd data-i18n="g.useHoverText">The list opens; move away and it folds back.</dd>
+  <dt data-i18n="g.useDrag">Drag the dog or the list header</dt><dd data-i18n="g.useDragText">Moves Salchi anywhere, even flush against the screen edge.</dd>
+  <dt data-i18n="g.useType">Type in <b>jot something down…</b> and press <kbd>Enter</kbd></dt><dd data-i18n="g.useTypeText">Adds a task.</dd>
+  <dt data-i18n="g.useCircle">Click the circle</dt><dd data-i18n="g.useCircleText">Ticks the task off.</dd>
+  <dt data-i18n="g.useDate">The 📅 next to the text box, or on a task</dt><dd data-i18n="g.useDateText">Gives it a date (and a time, if you like). Overdue tasks turn red, today's turn orange, and the list sorts itself.</dd>
+  <dt data-i18n="g.useRight">Right-click a task</dt><dd data-i18n="g.useRightText">Every action: <b>Done</b>, <b>Change date…</b>, <b>Remove date</b> and, depending on where your tasks live, <b>Open in Notion</b>, <b>Open in Google Calendar</b>, <b>Add to Google Calendar</b> or <b>Delete</b>.</dd>
+  <dt data-i18n="g.usePin">📌 Pin</dt><dd data-i18n="g.usePinText">Keeps the list open.</dd>
+  <dt data-i18n="g.useBadge">A red ❗ on the dog</dt><dd data-i18n="g.useBadgeText">Something went wrong: hover to read the message.</dd>
+</dl>
+
+<h2 id="switch" data-i18n="g.switch">🔀 Switching between Notion and this computer</h2>
+<p data-i18n="g.switchText">Open ⚙️ settings and pick the other option under <b>Where to keep your tasks</b>. Salchi offers to <b>copy your open tasks</b> across: they are copied, not moved, so they also stay where they were, and tasks the other side already has are not copied twice. Nothing changes if Notion cannot be reached.</p>
+
+<h2 id="update" data-i18n="g.update">🔄 Update &amp; uninstall</h2>
+<ul>
+  <li data-i18n="mac.updateText"><b>Update:</b> download the new zip and replace the app in Applications. Your tasks and settings are kept.</li>
+  <li data-i18n="mac.uninstallText"><b>Uninstall:</b> quit Salchi from the <code>🐕</code> in the menu bar and drag the app from Applications to the Bin.</li>
+  <li data-i18n="mac.oldApp">If you had <i>Salchi sin Notion</i> in Applications, it is no longer needed: you can delete it.</li>
+</ul>
+<p class="callout" data-i18n="g.upgrade"><b>Coming from version 1.x?</b> Install the new version over the old one: Salchi recognises your saved tasks or your Notion connection and skips the question.</p>
+
+<h2 id="help" data-i18n="g.trouble">🩺 Troubleshooting</h2>
+<details><summary data-i18n="g.troubleError">The dog has a red “!” and the list shows an error</summary><p data-i18n="g.troubleErrorText">Hover to read it. Usually it is one of these: no internet connection; the token was pasted incompletely; or the page is not shared with your integration (<b>••• → Connections</b> in Notion).</p></details>
+<details><summary data-i18n="mac.troubleOpen">“Salchi can’t be opened because Apple cannot check it”</summary><p data-i18n="mac.troubleOpenText">Go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. This is needed once, because the app is not signed by a registered Apple developer.</p></details>
+<details><summary data-i18n="mac.troubleBuild">Building fails with a “module cache path” error</summary><p data-i18n="mac.troubleBuildText">The folder was moved after a previous build. The script cleans the cache and retries by itself; if it still fails, delete the <code>.build</code> folder and run it again.</p></details>
+</main>
+
+<footer>
+  <p><a href="../../" data-i18n="g.footerBack">← Back to Salchi</a></p>
+  <p data-i18n="g.footerMade">Made with 💛 by Claudia López Bombín</p>
+</footer>
+
+<script src="../guide.js"></script>
+</body>
+</html>
