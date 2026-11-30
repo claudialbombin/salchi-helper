@@ -6,7 +6,7 @@
 
 <p align="center">
   Every task with a due date shows up in your Google Calendar, all by itself.<br>
-  <sub>For the <b>With Notion</b> edition on any platform · runs on Google's servers · free</sub>
+  <sub>For tasks kept <b>in Notion</b>, on any platform · runs on Google's servers · free</sub>
 </p>
 
 <p align="center">

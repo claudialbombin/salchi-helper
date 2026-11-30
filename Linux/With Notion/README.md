@@ -6,44 +6,44 @@
 
 <p align="center">
   Your tasks live in a <b>Notion database</b>, so the same list follows you to every computer and to the Notion app on your phone.<br>
-  <sub>Looking for the other edition? → <a href="../No%20Notion/">No Notion</a></sub>
+  <sub>Prefer keeping them on this computer? You can switch any time in ⚙️ settings → <a href="../No%20Notion/">No Notion</a></sub>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Linux-x86__64-f7e2a0?style=flat-square&labelColor=3b2a1f" alt="Linux">
-  <img src="https://img.shields.io/badge/edition-With%20Notion-a36130?style=flat-square&labelColor=3b2a1f" alt="With Notion edition">
+  <img src="https://img.shields.io/badge/tasks-in%20Notion-a36130?style=flat-square&labelColor=3b2a1f" alt="Tasks in Notion">
   <img src="https://img.shields.io/badge/setup-%E2%89%88%205%20min-f7e2a0?style=flat-square&labelColor=3b2a1f" alt="Setup time">
 </p>
 
 ---
 
-### 📁 In this folder
-
-- `salchi-con-Notion_amd64.deb`: for Ubuntu, Debian, Linux Mint, Pop!_OS…
-- `Salchi-con-Notion.AppImage`: for any other distribution
-- `README.md`: this guide
-
 ## 📥 Install
 
-**Ubuntu, Debian, Linux Mint (`.deb`)**
+**Ubuntu, Debian, Linux Mint (`.deb`)**: download **[`salchi_amd64.deb`](https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi_amd64.deb)**, then
 
 ```sh
-sudo apt install ./salchi-con-Notion_amd64.deb
+sudo apt install ./salchi_amd64.deb
 ```
 
 Or double-click the file and choose **Install**. Then open **Salchi** from your applications menu.
 
-**Any other distribution (AppImage)**
+**Any other distribution (AppImage)**: download **[`Salchi.AppImage`](https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi.AppImage)**, then
 
 ```sh
-chmod +x Salchi-con-Notion.AppImage
-./Salchi-con-Notion.AppImage
+chmod +x Salchi.AppImage
+./Salchi.AppImage
 ```
 
 Or right-click it → **Properties → Allow executing as a program**, then double-click.
 
+The first time it opens, Salchi asks for your language and then where to keep your tasks: choose **☁️ In Notion** and connect it as shown below.
+
 > [!NOTE]
 > Salchi appears in the bottom-right corner and in the tray, and starts at login from now on (you can turn that off in ⚙️ settings).
+
+> [!TIP]
+> **Coming from version 1.x?** Install the new version over the old one: Salchi recognises your saved tasks or your
+> Notion connection and skips the question.
 
 ## 🔑 Connect Notion (once, ≈ 3 min)
 
@@ -52,8 +52,8 @@ Or right-click it → **Properties → Allow executing as a program**, then doub
 2. In Notion, create an empty page, for example *Salchi*.
 3. On that page: **••• → Connections →** add your *Salchi* integration.
 4. Copy the page link (**••• → Copy link**).
-5. Salchi opens its ⚙️ settings on first launch. Paste the **token** and, in
-   **Link to the Notion page**, the link. Press **Save**.
+5. After you choose **In Notion**, Salchi shows its ⚙️ settings. Paste the **token** and, in
+   **Link to the Notion page**, the link. Press **Connect**.
    Salchi creates a *Salchi* task list inside the page.
 
 > [!TIP]
@@ -108,6 +108,12 @@ Set up the small script in [`GoogleCalendar`](../../GoogleCalendar/) once (≈ 3
 It runs on Google's servers, so it keeps working while your computer is off.
 
 <br clear="right">
+
+## 🔀 Switching between Notion and this computer
+
+Open ⚙️ settings and pick the other option under **Where to keep your tasks**. Salchi offers to **copy your open
+tasks** across: they are copied, not moved, so they also stay where they were, and tasks the other side already has
+are not copied twice. Nothing changes if Notion cannot be reached.
 
 ## 🔄 Update & uninstall
 
