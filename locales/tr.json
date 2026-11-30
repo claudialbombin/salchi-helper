@@ -68,5 +68,21 @@
   "dog.pending": "Yapılacak: {count}",
   "autostart.comment": "Yapılacaklar için küçük sosis köpeğin",
   "language.choose": "Dilini seç",
-  "language.continue": "Devam"
+  "language.continue": "Devam",
+  "welcome.title": "Merhaba! Ben Salchi 🐕",
+  "welcome.question": "Görevlerini nerede saklayayım? Bunu istediğin zaman ⚙ ayarlar'dan değiştirebilirsin.",
+  "welcome.localDetail": "Hesap yok, kurulum yok: hemen başla. Görevlerin burada kalır.",
+  "welcome.notionDetail": "Tüm bilgisayarlarında ve telefonunda aynı liste. Bir Notion hesabın olmalı.",
+  "storage.title": "Görevlerin nerede saklanacak",
+  "storage.local": "Bu bilgisayarda",
+  "storage.mac": "Bu Mac'te",
+  "storage.notion": "Notion'da",
+  "storage.copyToNotion": "Açık görevlerimi ({count}) Notion'a kopyala (bulundukları yerde de kalırlar)",
+  "storage.copyToLocal": "Açık görevlerimi ({count}) bu bilgisayara kopyala (bulundukları yerde de kalırlar)",
+  "storage.copyToMac": "Açık görevlerimi ({count}) bu Mac'e kopyala (bulundukları yerde de kalırlar)",
+  "storage.connect": "Bağlan",
+  "storage.switch": "Değiştir",
+  "storage.copying": "Görevlerin kopyalanıyor…",
+  "storage.switching": "Değiştiriliyor…",
+  "errors.chooseStorage": "Önce görevlerinin nerede saklanacağını seç."
 }

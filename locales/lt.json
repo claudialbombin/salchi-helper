@@ -68,5 +68,21 @@
   "dog.pending": "Liko: {count}",
   "autostart.comment": "Jūsų mažasis taksas užduotims",
   "language.choose": "Pasirinkite kalbą",
-  "language.continue": "Tęsti"
+  "language.continue": "Tęsti",
+  "welcome.title": "Labas! Aš – Salchi 🐕",
+  "welcome.question": "Kur saugoti tavo užduotis? Tai gali bet kada pakeisti ⚙ nustatymuose.",
+  "welcome.localDetail": "Be paskyros ir nustatymų: pradedi iš karto. Tavo užduotys lieka čia.",
+  "welcome.notionDetail": "Tas pats sąrašas visuose tavo kompiuteriuose ir telefone. Reikia Notion paskyros.",
+  "storage.title": "Kur saugoti užduotis",
+  "storage.local": "Šiame kompiuteryje",
+  "storage.mac": "Šiame „Mac“",
+  "storage.notion": "„Notion“",
+  "storage.copyToNotion": "Kopijuoti mano neatliktas užduotis ({count}) į „Notion“ (jos lieka ir ten, kur yra)",
+  "storage.copyToLocal": "Kopijuoti mano neatliktas užduotis ({count}) į šį kompiuterį (jos lieka ir ten, kur yra)",
+  "storage.copyToMac": "Kopijuoti mano neatliktas užduotis ({count}) į šį „Mac“ (jos lieka ir ten, kur yra)",
+  "storage.connect": "Prijungti",
+  "storage.switch": "Pakeisti",
+  "storage.copying": "Kopijuojamos užduotys…",
+  "storage.switching": "Keičiama…",
+  "errors.chooseStorage": "Pirmiausia pasirink, kur saugoti užduotis."
 }

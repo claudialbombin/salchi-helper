@@ -68,5 +68,21 @@
   "dog.pending": "待办：{count}",
   "autostart.comment": "你的待办小腊肠狗",
   "language.choose": "选择语言",
-  "language.continue": "继续"
+  "language.continue": "继续",
+  "welcome.title": "你好！我是 Salchi 🐕",
+  "welcome.question": "你的任务要保存在哪里？以后随时可以在 ⚙ 设置中更改。",
+  "welcome.localDetail": "无需账户，无需设置：马上开始。你的任务留在这里。",
+  "welcome.notionDetail": "在你所有的电脑和手机上都是同一份清单。需要一个 Notion 账户。",
+  "storage.title": "任务保存位置",
+  "storage.local": "在这台电脑上",
+  "storage.mac": "在这台 Mac 上",
+  "storage.notion": "在 Notion 中",
+  "storage.copyToNotion": "将我的未完成任务（{count}）复制到 Notion（原处也会保留）",
+  "storage.copyToLocal": "将我的未完成任务（{count}）复制到这台电脑（原处也会保留）",
+  "storage.copyToMac": "将我的未完成任务（{count}）复制到这台 Mac（原处也会保留）",
+  "storage.connect": "连接",
+  "storage.switch": "切换",
+  "storage.copying": "正在复制任务…",
+  "storage.switching": "正在切换…",
+  "errors.chooseStorage": "请先选择任务的保存位置。"
 }

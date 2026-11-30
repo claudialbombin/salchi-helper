@@ -68,5 +68,21 @@
   "dog.pending": "Teha: {count}",
   "autostart.comment": "Sinu väike taksikoer ülesannete jaoks",
   "language.choose": "Vali keel",
-  "language.continue": "Jätka"
+  "language.continue": "Jätka",
+  "welcome.title": "Tere! Mina olen Salchi 🐕",
+  "welcome.question": "Kuhu ma su ülesanded salvestan? Saad seda igal ajal muuta ⚙ seadetes.",
+  "welcome.localDetail": "Ilma kontota ja seadistuseta: alustad kohe. Su ülesanded jäävad siia.",
+  "welcome.notionDetail": "Sama nimekiri kõigis su arvutites ja telefonis. Vaja on Notioni kontot.",
+  "storage.title": "Kuhu ülesanded salvestada",
+  "storage.local": "Selles arvutis",
+  "storage.mac": "Selles Macis",
+  "storage.notion": "Notionis",
+  "storage.copyToNotion": "Kopeeri mu pooleli ülesanded ({count}) Notioni (need jäävad ka sinna, kus nad on)",
+  "storage.copyToLocal": "Kopeeri mu pooleli ülesanded ({count}) sellesse arvutisse (need jäävad ka sinna, kus nad on)",
+  "storage.copyToMac": "Kopeeri mu pooleli ülesanded ({count}) sellesse Maci (need jäävad ka sinna, kus nad on)",
+  "storage.connect": "Ühenda",
+  "storage.switch": "Vaheta",
+  "storage.copying": "Ülesannete kopeerimine…",
+  "storage.switching": "Vahetamine…",
+  "errors.chooseStorage": "Vali kõigepealt, kuhu ülesanded salvestada."
 }

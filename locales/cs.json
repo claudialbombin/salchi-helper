@@ -68,5 +68,21 @@
   "dog.pending": "Zbývá: {count}",
   "autostart.comment": "Váš malý jezevčík na úkoly",
   "language.choose": "Vyberte jazyk",
-  "language.continue": "Pokračovat"
+  "language.continue": "Pokračovat",
+  "welcome.title": "Ahoj! Já jsem Salchi 🐕",
+  "welcome.question": "Kam mám ukládat tvé úkoly? Můžeš to kdykoli změnit v ⚙ nastavení.",
+  "welcome.localDetail": "Bez účtu a bez nastavování: začneš hned. Tvé úkoly zůstanou tady.",
+  "welcome.notionDetail": "Stejný seznam na všech tvých počítačích i v telefonu. Potřebuješ účet Notion.",
+  "storage.title": "Kam ukládat úkoly",
+  "storage.local": "Na tomto počítači",
+  "storage.mac": "Na tomto Macu",
+  "storage.notion": "V Notionu",
+  "storage.copyToNotion": "Zkopírovat mé otevřené úkoly ({count}) do Notionu (zůstanou i tam, kde jsou)",
+  "storage.copyToLocal": "Zkopírovat mé otevřené úkoly ({count}) do tohoto počítače (zůstanou i tam, kde jsou)",
+  "storage.copyToMac": "Zkopírovat mé otevřené úkoly ({count}) do tohoto Macu (zůstanou i tam, kde jsou)",
+  "storage.connect": "Připojit",
+  "storage.switch": "Přepnout",
+  "storage.copying": "Kopírování úkolů…",
+  "storage.switching": "Přepínání…",
+  "errors.chooseStorage": "Nejdřív vyber, kam ukládat úkoly."
 }

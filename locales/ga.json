@@ -68,5 +68,21 @@
   "dog.pending": "Le déanamh: {count}",
   "autostart.comment": "Do bhroc-mhadra beag do thascanna",
   "language.choose": "Roghnaigh do theanga",
-  "language.continue": "Lean ar aghaidh"
+  "language.continue": "Lean ar aghaidh",
+  "welcome.title": "Dia duit! Is mise Salchi 🐕",
+  "welcome.question": "Cá gcoinneoidh mé do thascanna? Is féidir leat é seo a athrú am ar bith i ⚙ socruithe.",
+  "welcome.localDetail": "Gan chuntas ná socrú: tosaigh láithreach. Fanann do thascanna anseo.",
+  "welcome.notionDetail": "An liosta céanna ar do ríomhairí go léir agus ar do ghuthán. Teastaíonn cuntas Notion uait.",
+  "storage.title": "Cá gcoinneofar do thascanna",
+  "storage.local": "Ar an ríomhaire seo",
+  "storage.mac": "Ar an Mac seo",
+  "storage.notion": "In Notion",
+  "storage.copyToNotion": "Cóipeáil mo thascanna oscailte ({count}) chuig Notion (fanann siad san áit a bhfuil siad freisin)",
+  "storage.copyToLocal": "Cóipeáil mo thascanna oscailte ({count}) chuig an ríomhaire seo (fanann siad san áit a bhfuil siad freisin)",
+  "storage.copyToMac": "Cóipeáil mo thascanna oscailte ({count}) chuig an Mac seo (fanann siad san áit a bhfuil siad freisin)",
+  "storage.connect": "Ceangail",
+  "storage.switch": "Athraigh",
+  "storage.copying": "Do thascanna á gcóipeáil…",
+  "storage.switching": "Á athrú…",
+  "errors.chooseStorage": "Roghnaigh ar dtús cá gcoinneofar do thascanna."
 }

@@ -68,5 +68,21 @@
   "dog.pending": "Egiteko: {count}",
   "autostart.comment": "Zure zereginetako txakur saltxitxa txikia",
   "language.choose": "Aukeratu hizkuntza",
-  "language.continue": "Jarraitu"
+  "language.continue": "Jarraitu",
+  "welcome.title": "Kaixo! Salchi naiz 🐕",
+  "welcome.question": "Non gordeko ditut zure zereginak? Nahi duzunean alda dezakezu ⚙ ezarpenetan.",
+  "welcome.localDetail": "Konturik eta konfiguraziorik gabe: berehala hasiko zara. Zure zereginak hemen geratzen dira.",
+  "welcome.notionDetail": "Zerrenda bera zure ordenagailu guztietan eta mugikorrean. Notion kontu bat behar duzu.",
+  "storage.title": "Non gorde zure zereginak",
+  "storage.local": "Ordenagailu honetan",
+  "storage.mac": "Mac honetan",
+  "storage.notion": "Notion-en",
+  "storage.copyToNotion": "Kopiatu nire zeregin irekiak ({count}) Notion-era (dauden lekuan ere geratzen dira)",
+  "storage.copyToLocal": "Kopiatu nire zeregin irekiak ({count}) ordenagailu honetara (dauden lekuan ere geratzen dira)",
+  "storage.copyToMac": "Kopiatu nire zeregin irekiak ({count}) Mac honetara (dauden lekuan ere geratzen dira)",
+  "storage.connect": "Konektatu",
+  "storage.switch": "Aldatu",
+  "storage.copying": "Zereginak kopiatzen…",
+  "storage.switching": "Aldatzen…",
+  "errors.chooseStorage": "Aukeratu lehenik non gorde zure zereginak."
 }

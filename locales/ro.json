@@ -68,5 +68,21 @@
   "dog.pending": "De făcut: {count}",
   "autostart.comment": "Micul tău teckel pentru sarcini",
   "language.choose": "Alege limba",
-  "language.continue": "Continuă"
+  "language.continue": "Continuă",
+  "welcome.title": "Salut! Sunt Salchi 🐕",
+  "welcome.question": "Unde să-ți păstrez sarcinile? Poți schimba asta oricând din ⚙ setări.",
+  "welcome.localDetail": "Fără cont și fără configurare: începi imediat. Sarcinile tale rămân aici.",
+  "welcome.notionDetail": "Aceeași listă pe toate computerele tale și pe telefon. Ai nevoie de un cont Notion.",
+  "storage.title": "Unde să-ți păstrezi sarcinile",
+  "storage.local": "Pe acest computer",
+  "storage.mac": "Pe acest Mac",
+  "storage.notion": "În Notion",
+  "storage.copyToNotion": "Copiază sarcinile mele nefinalizate ({count}) în Notion (rămân și unde sunt)",
+  "storage.copyToLocal": "Copiază sarcinile mele nefinalizate ({count}) pe acest computer (rămân și unde sunt)",
+  "storage.copyToMac": "Copiază sarcinile mele nefinalizate ({count}) pe acest Mac (rămân și unde sunt)",
+  "storage.connect": "Conectează",
+  "storage.switch": "Schimbă",
+  "storage.copying": "Se copiază sarcinile…",
+  "storage.switching": "Se schimbă…",
+  "errors.chooseStorage": "Alege mai întâi unde să-ți păstrezi sarcinile."
 }

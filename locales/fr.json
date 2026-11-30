@@ -68,5 +68,21 @@
   "dog.pending": "À faire : {count}",
   "autostart.comment": "Votre petit teckel des tâches",
   "language.choose": "Choisissez votre langue",
-  "language.continue": "Continuer"
+  "language.continue": "Continuer",
+  "welcome.title": "Salut ! Moi, c'est Salchi 🐕",
+  "welcome.question": "Où dois-je garder tes tâches ? Tu pourras changer ça à tout moment dans ⚙ réglages.",
+  "welcome.localDetail": "Sans compte ni configuration : tu commences tout de suite. Tes tâches restent ici.",
+  "welcome.notionDetail": "La même liste sur tous tes ordinateurs et sur ton téléphone. Il te faut un compte Notion.",
+  "storage.title": "Où garder tes tâches",
+  "storage.local": "Sur cet ordinateur",
+  "storage.mac": "Sur ce Mac",
+  "storage.notion": "Dans Notion",
+  "storage.copyToNotion": "Copier mes tâches en cours ({count}) dans Notion (elles restent aussi là où elles sont)",
+  "storage.copyToLocal": "Copier mes tâches en cours ({count}) sur cet ordinateur (elles restent aussi là où elles sont)",
+  "storage.copyToMac": "Copier mes tâches en cours ({count}) sur ce Mac (elles restent aussi là où elles sont)",
+  "storage.connect": "Connecter",
+  "storage.switch": "Changer",
+  "storage.copying": "Copie de tes tâches…",
+  "storage.switching": "Changement…",
+  "errors.chooseStorage": "Choisis d'abord où garder tes tâches."
 }

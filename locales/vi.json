@@ -68,5 +68,21 @@
   "dog.pending": "Còn lại: {count}",
   "autostart.comment": "Chú chó lạp xưởng nhỏ giữ việc cần làm",
   "language.choose": "Chọn ngôn ngữ",
-  "language.continue": "Tiếp tục"
+  "language.continue": "Tiếp tục",
+  "welcome.title": "Xin chào! Mình là Salchi 🐕",
+  "welcome.question": "Mình nên lưu việc cần làm của bạn ở đâu? Bạn có thể đổi bất cứ lúc nào trong ⚙ cài đặt.",
+  "welcome.localDetail": "Không cần tài khoản hay cài đặt: bắt đầu ngay. Việc cần làm của bạn ở lại đây.",
+  "welcome.notionDetail": "Cùng một danh sách trên mọi máy tính và điện thoại của bạn. Cần có tài khoản Notion.",
+  "storage.title": "Nơi lưu việc cần làm",
+  "storage.local": "Trên máy tính này",
+  "storage.mac": "Trên máy Mac này",
+  "storage.notion": "Trong Notion",
+  "storage.copyToNotion": "Sao chép các việc chưa xong ({count}) sang Notion (vẫn giữ ở chỗ cũ)",
+  "storage.copyToLocal": "Sao chép các việc chưa xong ({count}) sang máy tính này (vẫn giữ ở chỗ cũ)",
+  "storage.copyToMac": "Sao chép các việc chưa xong ({count}) sang máy Mac này (vẫn giữ ở chỗ cũ)",
+  "storage.connect": "Kết nối",
+  "storage.switch": "Chuyển",
+  "storage.copying": "Đang sao chép việc cần làm…",
+  "storage.switching": "Đang chuyển…",
+  "errors.chooseStorage": "Hãy chọn nơi lưu việc cần làm trước."
 }

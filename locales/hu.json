@@ -68,5 +68,21 @@
   "dog.pending": "Teendő: {count}",
   "autostart.comment": "A kis tacskód a teendőkhöz",
   "language.choose": "Válassz nyelvet",
-  "language.continue": "Tovább"
+  "language.continue": "Tovább",
+  "welcome.title": "Szia! Salchi vagyok 🐕",
+  "welcome.question": "Hol tároljam a teendőidet? Bármikor módosíthatod a ⚙ beállításokban.",
+  "welcome.localDetail": "Fiók és beállítás nélkül: azonnal kezdheted. A teendőid itt maradnak.",
+  "welcome.notionDetail": "Ugyanaz a lista minden számítógépeden és a telefonodon. Notion-fiók szükséges.",
+  "storage.title": "Hol tárold a teendőidet",
+  "storage.local": "Ezen a számítógépen",
+  "storage.mac": "Ezen a Macen",
+  "storage.notion": "A Notionban",
+  "storage.copyToNotion": "Nyitott teendőim ({count}) másolása a Notionba (ott is maradnak, ahol most vannak)",
+  "storage.copyToLocal": "Nyitott teendőim ({count}) másolása erre a számítógépre (ott is maradnak, ahol most vannak)",
+  "storage.copyToMac": "Nyitott teendőim ({count}) másolása erre a Macre (ott is maradnak, ahol most vannak)",
+  "storage.connect": "Csatlakozás",
+  "storage.switch": "Váltás",
+  "storage.copying": "Teendők másolása…",
+  "storage.switching": "Váltás folyamatban…",
+  "errors.chooseStorage": "Előbb válaszd ki, hol tárold a teendőidet."
 }

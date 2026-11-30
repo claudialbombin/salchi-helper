@@ -68,5 +68,21 @@
   "dog.pending": "待辦：{count}",
   "autostart.comment": "你的待辦小臘腸狗",
   "language.choose": "選擇語言",
-  "language.continue": "繼續"
+  "language.continue": "繼續",
+  "welcome.title": "你好！我是 Salchi 🐕",
+  "welcome.question": "你的任務要儲存在哪裡？之後隨時可以在 ⚙ 設定中更改。",
+  "welcome.localDetail": "不需要帳號，也不用設定：馬上開始。你的任務會留在這裡。",
+  "welcome.notionDetail": "在你所有的電腦和手機上都是同一份清單。需要一個 Notion 帳號。",
+  "storage.title": "任務儲存位置",
+  "storage.local": "在這台電腦上",
+  "storage.mac": "在這台 Mac 上",
+  "storage.notion": "在 Notion 中",
+  "storage.copyToNotion": "將我的未完成任務（{count}）複製到 Notion（原處也會保留）",
+  "storage.copyToLocal": "將我的未完成任務（{count}）複製到這台電腦（原處也會保留）",
+  "storage.copyToMac": "將我的未完成任務（{count}）複製到這台 Mac（原處也會保留）",
+  "storage.connect": "連接",
+  "storage.switch": "切換",
+  "storage.copying": "正在複製任務…",
+  "storage.switching": "正在切換…",
+  "errors.chooseStorage": "請先選擇任務的儲存位置。"
 }

@@ -68,5 +68,21 @@
   "dog.pending": "Gjenstår: {count}",
   "autostart.comment": "Den lille dachsen din for gjøremål",
   "language.choose": "Velg språk",
-  "language.continue": "Fortsett"
+  "language.continue": "Fortsett",
+  "welcome.title": "Hei! Jeg heter Salchi 🐕",
+  "welcome.question": "Hvor skal jeg lagre oppgavene dine? Du kan endre det når som helst i ⚙ innstillinger.",
+  "welcome.localDetail": "Ingen konto eller oppsett: du kommer i gang med en gang. Oppgavene dine blir her.",
+  "welcome.notionDetail": "Den samme listen på alle datamaskinene dine og på mobilen. Du trenger en Notion-konto.",
+  "storage.title": "Hvor oppgavene lagres",
+  "storage.local": "På denne datamaskinen",
+  "storage.mac": "På denne Macen",
+  "storage.notion": "I Notion",
+  "storage.copyToNotion": "Kopier de åpne oppgavene mine ({count}) til Notion (de blir også der de er)",
+  "storage.copyToLocal": "Kopier de åpne oppgavene mine ({count}) til denne datamaskinen (de blir også der de er)",
+  "storage.copyToMac": "Kopier de åpne oppgavene mine ({count}) til denne Macen (de blir også der de er)",
+  "storage.connect": "Koble til",
+  "storage.switch": "Bytt",
+  "storage.copying": "Kopierer oppgavene dine…",
+  "storage.switching": "Bytter…",
+  "errors.chooseStorage": "Velg først hvor oppgavene skal lagres."
 }

@@ -68,5 +68,21 @@
   "dog.pending": "Offen: {count}",
   "autostart.comment": "Dein kleiner Dackel für To-dos",
   "language.choose": "Wähle deine Sprache",
-  "language.continue": "Weiter"
+  "language.continue": "Weiter",
+  "welcome.title": "Hallo! Ich bin Salchi 🐕",
+  "welcome.question": "Wo soll ich deine Aufgaben speichern? Du kannst das jederzeit in ⚙ Einstellungen ändern.",
+  "welcome.localDetail": "Ohne Konto und ohne Einrichtung: Du legst sofort los. Deine Aufgaben bleiben hier.",
+  "welcome.notionDetail": "Dieselbe Liste auf all deinen Computern und auf dem Handy. Du brauchst ein Notion-Konto.",
+  "storage.title": "Wo deine Aufgaben gespeichert werden",
+  "storage.local": "Auf diesem Computer",
+  "storage.mac": "Auf diesem Mac",
+  "storage.notion": "In Notion",
+  "storage.copyToNotion": "Meine offenen Aufgaben ({count}) nach Notion kopieren (sie bleiben auch, wo sie sind)",
+  "storage.copyToLocal": "Meine offenen Aufgaben ({count}) auf diesen Computer kopieren (sie bleiben auch, wo sie sind)",
+  "storage.copyToMac": "Meine offenen Aufgaben ({count}) auf diesen Mac kopieren (sie bleiben auch, wo sie sind)",
+  "storage.connect": "Verbinden",
+  "storage.switch": "Wechseln",
+  "storage.copying": "Aufgaben werden kopiert…",
+  "storage.switching": "Wird gewechselt…",
+  "errors.chooseStorage": "Wähle zuerst, wo deine Aufgaben gespeichert werden."
 }

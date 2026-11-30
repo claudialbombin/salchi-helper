@@ -68,5 +68,21 @@
   "dog.pending": "남은 일: {count}",
   "autostart.comment": "할 일을 챙기는 작은 닥스훈트",
   "language.choose": "언어를 선택하세요",
-  "language.continue": "계속"
+  "language.continue": "계속",
+  "welcome.title": "안녕! 나는 Salchi야 🐕",
+  "welcome.question": "할 일을 어디에 저장할까? 나중에 ⚙ 설정에서 언제든지 바꿀 수 있어.",
+  "welcome.localDetail": "계정도 설정도 필요 없어: 바로 시작해. 할 일은 여기에 남아.",
+  "welcome.notionDetail": "모든 컴퓨터와 휴대폰에서 같은 목록. Notion 계정이 필요해.",
+  "storage.title": "할 일 저장 위치",
+  "storage.local": "이 컴퓨터에",
+  "storage.mac": "이 Mac에",
+  "storage.notion": "Notion에",
+  "storage.copyToNotion": "남은 할 일({count})을 Notion으로 복사(원래 위치에도 남아 있어)",
+  "storage.copyToLocal": "남은 할 일({count})을 이 컴퓨터로 복사(원래 위치에도 남아 있어)",
+  "storage.copyToMac": "남은 할 일({count})을 이 Mac으로 복사(원래 위치에도 남아 있어)",
+  "storage.connect": "연결",
+  "storage.switch": "전환",
+  "storage.copying": "할 일을 복사하는 중…",
+  "storage.switching": "전환하는 중…",
+  "errors.chooseStorage": "먼저 할 일을 저장할 위치를 골라 줘."
 }

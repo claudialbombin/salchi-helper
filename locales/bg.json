@@ -68,5 +68,21 @@
   "dog.pending": "За правене: {count}",
   "autostart.comment": "Твоят малък дакел за задачи",
   "language.choose": "Избери език",
-  "language.continue": "Продължи"
+  "language.continue": "Продължи",
+  "welcome.title": "Здравей! Аз съм Salchi 🐕",
+  "welcome.question": "Къде да пазя задачите ти? Можеш да го промениш по всяко време в ⚙ настройки.",
+  "welcome.localDetail": "Без акаунт и настройки: започваш веднага. Задачите ти остават тук.",
+  "welcome.notionDetail": "Един и същ списък на всичките ти компютри и на телефона. Нужен ти е акаунт в Notion.",
+  "storage.title": "Къде да пазиш задачите си",
+  "storage.local": "На този компютър",
+  "storage.mac": "На този Mac",
+  "storage.notion": "В Notion",
+  "storage.copyToNotion": "Копиране на незавършените ми задачи ({count}) в Notion (остават и там, където са)",
+  "storage.copyToLocal": "Копиране на незавършените ми задачи ({count}) на този компютър (остават и там, където са)",
+  "storage.copyToMac": "Копиране на незавършените ми задачи ({count}) на този Mac (остават и там, където са)",
+  "storage.connect": "Свързване",
+  "storage.switch": "Смяна",
+  "storage.copying": "Копиране на задачите…",
+  "storage.switching": "Смяна…",
+  "errors.chooseStorage": "Първо избери къде да пазиш задачите си."
 }

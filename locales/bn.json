@@ -68,5 +68,21 @@
   "dog.pending": "বাকি: {count}",
   "autostart.comment": "কাজের জন্য আপনার ছোট্ট ড্যাশহুন্ড",
   "language.choose": "আপনার ভাষা বেছে নিন",
-  "language.continue": "চালিয়ে যান"
+  "language.continue": "চালিয়ে যান",
+  "welcome.title": "হ্যালো! আমি Salchi 🐕",
+  "welcome.question": "তোমার কাজগুলো কোথায় রাখব? যেকোনো সময় ⚙ সেটিংসে এটা বদলাতে পারবে।",
+  "welcome.localDetail": "কোনো অ্যাকাউন্ট বা সেটআপ লাগবে না: এখনই শুরু করো। তোমার কাজগুলো এখানেই থাকবে।",
+  "welcome.notionDetail": "তোমার সব কম্পিউটার আর ফোনে একই তালিকা। একটা Notion অ্যাকাউন্ট লাগবে।",
+  "storage.title": "কাজগুলো কোথায় রাখবে",
+  "storage.local": "এই কম্পিউটারে",
+  "storage.mac": "এই Mac-এ",
+  "storage.notion": "Notion-এ",
+  "storage.copyToNotion": "আমার বাকি কাজগুলো ({count}) Notion-এ কপি করো (যেখানে আছে সেখানেও থাকবে)",
+  "storage.copyToLocal": "আমার বাকি কাজগুলো ({count}) এই কম্পিউটারে কপি করো (যেখানে আছে সেখানেও থাকবে)",
+  "storage.copyToMac": "আমার বাকি কাজগুলো ({count}) এই Mac-এ কপি করো (যেখানে আছে সেখানেও থাকবে)",
+  "storage.connect": "সংযুক্ত করো",
+  "storage.switch": "বদলাও",
+  "storage.copying": "কাজগুলো কপি হচ্ছে…",
+  "storage.switching": "বদলানো হচ্ছে…",
+  "errors.chooseStorage": "আগে বেছে নাও কাজগুলো কোথায় রাখবে।"
 }

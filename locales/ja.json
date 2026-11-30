@@ -68,5 +68,21 @@
   "dog.pending": "未完了: {count}",
   "autostart.comment": "あなたのやること係の小さなダックスフント",
   "language.choose": "言語を選んでください",
-  "language.continue": "続ける"
+  "language.continue": "続ける",
+  "welcome.title": "こんにちは！Salchi です 🐕",
+  "welcome.question": "タスクをどこに保存しますか？あとから ⚙ 設定でいつでも変更できます。",
+  "welcome.localDetail": "アカウントも設定も不要：すぐに始められます。タスクはここに保存されます。",
+  "welcome.notionDetail": "すべてのパソコンとスマホで同じリスト。Notion のアカウントが必要です。",
+  "storage.title": "タスクの保存先",
+  "storage.local": "このパソコン",
+  "storage.mac": "この Mac",
+  "storage.notion": "Notion",
+  "storage.copyToNotion": "未完了のタスク（{count}）を Notion にコピー（元の場所にも残ります）",
+  "storage.copyToLocal": "未完了のタスク（{count}）をこのパソコンにコピー（元の場所にも残ります）",
+  "storage.copyToMac": "未完了のタスク（{count}）をこの Mac にコピー（元の場所にも残ります）",
+  "storage.connect": "接続",
+  "storage.switch": "切り替え",
+  "storage.copying": "タスクをコピーしています…",
+  "storage.switching": "切り替えています…",
+  "errors.chooseStorage": "まずタスクの保存先を選んでください。"
 }

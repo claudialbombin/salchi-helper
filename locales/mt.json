@@ -68,5 +68,21 @@
   "dog.pending": "X’tagħmel: {count}",
   "autostart.comment": "Il-kelb żgħir tiegħek għall-kompiti",
   "language.choose": "Agħżel il-lingwa tiegħek",
-  "language.continue": "Kompli"
+  "language.continue": "Kompli",
+  "welcome.title": "Bongu! Jien Salchi 🐕",
+  "welcome.question": "Fejn għandi nżomm il-kompiti tiegħek? Tista' tbiddel dan meta trid f'⚙ settings.",
+  "welcome.localDetail": "Ebda kont jew konfigurazzjoni: tibda mill-ewwel. Il-kompiti tiegħek jibqgħu hawn.",
+  "welcome.notionDetail": "L-istess lista fuq il-kompjuters kollha tiegħek u fuq il-mobile. Għandek bżonn kont ta' Notion.",
+  "storage.title": "Fejn tżomm il-kompiti tiegħek",
+  "storage.local": "Fuq dan il-kompjuter",
+  "storage.mac": "Fuq dan il-Mac",
+  "storage.notion": "F'Notion",
+  "storage.copyToNotion": "Ikkopja l-kompiti miftuħa tiegħi ({count}) f'Notion (jibqgħu wkoll fejn huma)",
+  "storage.copyToLocal": "Ikkopja l-kompiti miftuħa tiegħi ({count}) fuq dan il-kompjuter (jibqgħu wkoll fejn huma)",
+  "storage.copyToMac": "Ikkopja l-kompiti miftuħa tiegħi ({count}) fuq dan il-Mac (jibqgħu wkoll fejn huma)",
+  "storage.connect": "Qabbad",
+  "storage.switch": "Ibdel",
+  "storage.copying": "Qed nikkopja l-kompiti tiegħek…",
+  "storage.switching": "Qed nibdel…",
+  "errors.chooseStorage": "Agħżel l-ewwel fejn għandek iżżomm il-kompiti tiegħek."
 }

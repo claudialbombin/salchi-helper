@@ -68,5 +68,21 @@
   "dog.pending": "Mangler: {count}",
   "autostart.comment": "Din lille gravhund til to-dos",
   "language.choose": "Vælg dit sprog",
-  "language.continue": "Fortsæt"
+  "language.continue": "Fortsæt",
+  "welcome.title": "Hej! Jeg hedder Salchi 🐕",
+  "welcome.question": "Hvor skal jeg gemme dine opgaver? Du kan altid ændre det i ⚙ indstillinger.",
+  "welcome.localDetail": "Ingen konto eller opsætning: du kan gå i gang med det samme. Dine opgaver bliver her.",
+  "welcome.notionDetail": "Den samme liste på alle dine computere og på telefonen. Du skal bruge en Notion-konto.",
+  "storage.title": "Hvor dine opgaver gemmes",
+  "storage.local": "På denne computer",
+  "storage.mac": "På denne Mac",
+  "storage.notion": "I Notion",
+  "storage.copyToNotion": "Kopiér mine åbne opgaver ({count}) til Notion (de bliver også, hvor de er)",
+  "storage.copyToLocal": "Kopiér mine åbne opgaver ({count}) til denne computer (de bliver også, hvor de er)",
+  "storage.copyToMac": "Kopiér mine åbne opgaver ({count}) til denne Mac (de bliver også, hvor de er)",
+  "storage.connect": "Forbind",
+  "storage.switch": "Skift",
+  "storage.copying": "Kopierer dine opgaver…",
+  "storage.switching": "Skifter…",
+  "errors.chooseStorage": "Vælg først, hvor dine opgaver skal gemmes."
 }

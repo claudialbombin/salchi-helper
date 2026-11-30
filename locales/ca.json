@@ -68,5 +68,21 @@
   "dog.pending": "Pendents: {count}",
   "autostart.comment": "El teu gos salsitxa de les notetes",
   "language.choose": "Tria el teu idioma",
-  "language.continue": "Continua"
+  "language.continue": "Continua",
+  "welcome.title": "Hola! Soc en Salchi 🐕",
+  "welcome.question": "On deso les teves tasques? Pots canviar-ho quan vulguis a ⚙ configuració.",
+  "welcome.localDetail": "Sense comptes ni configuració: comences ara mateix. Les teves tasques es queden aquí.",
+  "welcome.notionDetail": "La mateixa llista a tots els teus ordinadors i al mòbil. Necessites un compte de Notion.",
+  "storage.title": "On desar les teves tasques",
+  "storage.local": "En aquest ordinador",
+  "storage.mac": "En aquest Mac",
+  "storage.notion": "A Notion",
+  "storage.copyToNotion": "Copia les meves tasques pendents ({count}) a Notion (també es queden on són)",
+  "storage.copyToLocal": "Copia les meves tasques pendents ({count}) a aquest ordinador (també es queden on són)",
+  "storage.copyToMac": "Copia les meves tasques pendents ({count}) a aquest Mac (també es queden on són)",
+  "storage.connect": "Connecta",
+  "storage.switch": "Canvia",
+  "storage.copying": "S'estan copiant les tasques…",
+  "storage.switching": "S'està canviant…",
+  "errors.chooseStorage": "Tria primer on vols desar les tasques."
 }

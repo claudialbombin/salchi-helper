@@ -68,5 +68,21 @@
   "dog.pending": "Da fare: {count}",
   "autostart.comment": "Il tuo bassotto delle cose da fare",
   "language.choose": "Scegli la tua lingua",
-  "language.continue": "Continua"
+  "language.continue": "Continua",
+  "welcome.title": "Ciao! Sono Salchi 🐕",
+  "welcome.question": "Dove salvo le tue attività? Puoi cambiarlo quando vuoi in ⚙ impostazioni.",
+  "welcome.localDetail": "Niente account né configurazione: inizi subito. Le tue attività restano qui.",
+  "welcome.notionDetail": "La stessa lista su tutti i tuoi computer e sul telefono. Ti serve un account Notion.",
+  "storage.title": "Dove salvare le tue attività",
+  "storage.local": "Su questo computer",
+  "storage.mac": "Su questo Mac",
+  "storage.notion": "In Notion",
+  "storage.copyToNotion": "Copia le mie attività in sospeso ({count}) in Notion (restano anche dove sono)",
+  "storage.copyToLocal": "Copia le mie attività in sospeso ({count}) su questo computer (restano anche dove sono)",
+  "storage.copyToMac": "Copia le mie attività in sospeso ({count}) su questo Mac (restano anche dove sono)",
+  "storage.connect": "Collega",
+  "storage.switch": "Cambia",
+  "storage.copying": "Copia delle attività…",
+  "storage.switching": "Cambio in corso…",
+  "errors.chooseStorage": "Scegli prima dove salvare le tue attività."
 }

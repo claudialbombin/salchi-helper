@@ -68,5 +68,21 @@
   "dog.pending": "Εκκρεμούν: {count}",
   "autostart.comment": "Το μικρό σου λουκανικόσκυλο για εργασίες",
   "language.choose": "Διάλεξε γλώσσα",
-  "language.continue": "Συνέχεια"
+  "language.continue": "Συνέχεια",
+  "welcome.title": "Γεια! Είμαι ο Salchi 🐕",
+  "welcome.question": "Πού να κρατάω τις εργασίες σου; Μπορείς να το αλλάξεις όποτε θέλεις στις ⚙ ρυθμίσεις.",
+  "welcome.localDetail": "Χωρίς λογαριασμό και ρυθμίσεις: ξεκινάς αμέσως. Οι εργασίες σου μένουν εδώ.",
+  "welcome.notionDetail": "Η ίδια λίστα σε όλους τους υπολογιστές σου και στο κινητό. Χρειάζεσαι λογαριασμό Notion.",
+  "storage.title": "Πού να κρατάς τις εργασίες σου",
+  "storage.local": "Σε αυτόν τον υπολογιστή",
+  "storage.mac": "Σε αυτό το Mac",
+  "storage.notion": "Στο Notion",
+  "storage.copyToNotion": "Αντιγραφή των εκκρεμών εργασιών μου ({count}) στο Notion (μένουν και εκεί που είναι)",
+  "storage.copyToLocal": "Αντιγραφή των εκκρεμών εργασιών μου ({count}) σε αυτόν τον υπολογιστή (μένουν και εκεί που είναι)",
+  "storage.copyToMac": "Αντιγραφή των εκκρεμών εργασιών μου ({count}) σε αυτό το Mac (μένουν και εκεί που είναι)",
+  "storage.connect": "Σύνδεση",
+  "storage.switch": "Αλλαγή",
+  "storage.copying": "Αντιγραφή των εργασιών σου…",
+  "storage.switching": "Γίνεται αλλαγή…",
+  "errors.chooseStorage": "Διάλεξε πρώτα πού θα κρατάς τις εργασίες σου."
 }

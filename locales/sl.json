@@ -68,5 +68,21 @@
   "dog.pending": "Ostaja: {count}",
   "autostart.comment": "Tvoj mali jazbečar za opravila",
   "language.choose": "Izberi jezik",
-  "language.continue": "Nadaljuj"
+  "language.continue": "Nadaljuj",
+  "welcome.title": "Živjo! Sem Salchi 🐕",
+  "welcome.question": "Kje naj hranim tvoja opravila? To lahko kadar koli spremeniš v ⚙ nastavitvah.",
+  "welcome.localDetail": "Brez računa in nastavljanja: začneš takoj. Tvoja opravila ostanejo tukaj.",
+  "welcome.notionDetail": "Isti seznam na vseh tvojih računalnikih in na telefonu. Potrebuješ račun Notion.",
+  "storage.title": "Kje hraniti opravila",
+  "storage.local": "Na tem računalniku",
+  "storage.mac": "Na tem Macu",
+  "storage.notion": "V Notionu",
+  "storage.copyToNotion": "Kopiraj moja odprta opravila ({count}) v Notion (ostanejo tudi tam, kjer so)",
+  "storage.copyToLocal": "Kopiraj moja odprta opravila ({count}) na ta računalnik (ostanejo tudi tam, kjer so)",
+  "storage.copyToMac": "Kopiraj moja odprta opravila ({count}) na ta Mac (ostanejo tudi tam, kjer so)",
+  "storage.connect": "Poveži",
+  "storage.switch": "Zamenjaj",
+  "storage.copying": "Kopiranje opravil…",
+  "storage.switching": "Menjava…",
+  "errors.chooseStorage": "Najprej izberi, kje hraniti opravila."
 }
