@@ -12,18 +12,21 @@ const path = require('path');
 const electron = require('electron'); // resolves to the Electron binary path
 const root = path.join(__dirname, '..');
 
+// No --edition flag: each test starts from the data an install would have, so the app has to
+// work out where the tasks live (or ask) by itself.
 const tests = [
-  { file: 'e2e/notion.e2e.js', edition: 'notion' },
-  { file: 'e2e/local.e2e.js', edition: 'local' },
-  { file: 'e2e/i18n.e2e.js', edition: 'local' },
+  'e2e/notion.e2e.js',
+  'e2e/local.e2e.js',
+  'e2e/i18n.e2e.js',
+  'e2e/switching.e2e.js',
 ];
 
 /**
- * @param {{ file: string, edition: string }} test
+ * @param {string} file
  * @returns {boolean} Whether the test passed.
  */
-function runTest({ file, edition }) {
-  const args = ['-r', path.join(__dirname, file), root, `--edition=${edition}`];
+function runTest(file) {
+  const args = ['-r', path.join(__dirname, file), root];
   if (process.platform === 'linux') args.push('--no-sandbox');
 
   const headless = process.platform === 'linux' && !process.env.DISPLAY;
@@ -32,7 +35,7 @@ function runTest({ file, edition }) {
 
   const result = spawnSync(command, commandArgs, { encoding: 'utf8', env: { ...process.env, TZ: process.env.TZ || 'Europe/Madrid' } });
   // Only show the test's own output, not Chromium's console noise.
-  const lines = `${result.stdout}${result.stderr}`.split('\n').filter((line) => /^(\s+[✔✘]|[A-Z][a-z]+ edition|Languages)/.test(line));
+  const lines = `${result.stdout}${result.stderr}`.split('\n').filter((line) => /^(\s+[✔✘]|[A-Z][a-z]+ edition|Languages|First run)/.test(line));
   console.log(lines.join('\n'));
   return result.status === 0;
 }

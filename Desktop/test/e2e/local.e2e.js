@@ -30,6 +30,8 @@ runScenario(async ({ js, wait, check }) => {
   check(migrated.pending.length === 2 && migrated.pending[0].createdAt && migrated.done[0].completedAt,
     'migrates tasks saved by version 1.0');
   check(await js(`document.body.dataset.edition`) === 'local', 'renders the local edition');
+  check(JSON.parse(fs.readFileSync(path.join(userData, 'config.json'), 'utf8')).edition === 'local',
+    'an install with saved tasks keeps them on this computer');
   check(await js(`getComputedStyle($('refreshButton')).display`) === 'none', 'hides Notion-only controls');
 
   await js(`$('draftDateButton').click(); document.querySelector('[data-pick="today"]').click(); $('confirmDueButton').click();

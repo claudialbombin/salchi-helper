@@ -146,4 +146,5 @@ runScenario(async ({ js, wait, check }) => {
 
   const savedConfig = JSON.parse(fs.readFileSync(path.join(userData, 'config.json'), 'utf8'));
   check(savedConfig.doneProperty === 'Hecho' && !('checkbox' in savedConfig), 'migrates the 1.0 config key');
+  check(savedConfig.edition === 'notion', 'an install with Notion connected keeps using Notion');
 });
