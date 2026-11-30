@@ -63,6 +63,10 @@ module.exports = {
 
   linux: {
     target: [{ target: 'AppImage', arch: ['x64'] }, { target: 'deb', arch: ['x64'] }],
+    // build/linux/postinst.sh expects /opt/Salchi/salchi (launcher) and salchi.bin (Electron).
+    // Without this the binary is named after package.json ("salchi-desktop") and the
+    // /usr/bin/salchi link and the AppArmor profile point at files that do not exist.
+    executableName: 'salchi',
     icon: 'build/icon.png',
     category: 'Utility',
     synopsis: 'A floating dachshund that keeps your to-do list in sight',
