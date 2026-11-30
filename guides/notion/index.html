@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your tasks in Notion · salchi</title>
+<meta name="description" content="How to keep your Salchi tasks in Notion: connecting it, several computers and Google Calendar.">
+<link rel="icon" href="../../Desktop/build/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Josefin+Sans:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="home" href="../../" data-i18n="g.home" data-i18n-aria="g.homeAria" aria-label="Back to the Salchi page">← salchi</a>
+  <div class="links">
+    <a href="https://github.com/claudialbombin/salchi-helper">GitHub</a>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <img src="../../assets/with-notion.svg" data-i18n-alt="n.imgAlt" alt="The dachshund carrying a task between a laptop and a phone">
+  <h1 data-i18n="n.title">Your tasks in Notion</h1>
+  <p data-i18n="n.subtitle">The same list on every computer and on your phone, plus automatic Google Calendar sync.</p>
+  <nav class="systems" aria-label="Guides">
+    <span data-i18n="g.fullGuides">Full guides:</span>
+    <a href="../mac/">🍎 Mac</a>
+    <a href="../windows/">🪟 Windows</a>
+    <a href="../linux/">🐧 Linux</a>
+  </nav>
+</section>
+
+<p data-i18n="n.intro">When Salchi asks where to keep your tasks, choose <b>☁️ In Notion</b> (or pick it later in ⚙️ settings → <b>Where to keep your tasks</b>). You need a free Notion account and about 3 minutes, once.</p>
+<p class="callout" data-i18n="n.other">Prefer something simpler? <a href="../no-notion/">Keep your tasks on this computer</a> instead: no account, nothing to set up.</p>
+
+<h2 id="windows-linux" data-i18n="n.desk">🪟🐧 Connect Notion on Windows and Linux</h2>
+<ol>
+  <li data-i18n="g.notionToken">Go to <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a> → <b>New integration</b>. Choose <b>Internal</b>, name it <i>Salchi</i> and copy the token (it starts with <code>ntn_</code>).</li>
+  <li data-i18n="g.notionPage">In Notion, create an empty page, for example <i>Salchi</i>, and add your <i>Salchi</i> integration under <b>••• → Connections</b>.</li>
+  <li data-i18n="g.notionLink">Copy the page link (<b>••• → Copy link</b>).</li>
+  <li data-i18n="g.notionPaste">In Salchi, paste the <b>token</b> and, in <b>Link to the Notion page</b>, the link. Press <b>Connect</b>. Salchi creates a <i>Salchi</i> task list inside the page.</li>
+</ol>
+
+<h2 id="mac" data-i18n="n.mac">🍎 Connect Notion on a Mac</h2>
+<ol>
+  <li data-i18n="mac.notionToken">Go to <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a> → <b>New integration</b>. Choose <b>Internal</b>, name it <i>Salchi</i> and copy the token (it starts with <code>ntn_</code>).</li>
+  <li data-i18n="mac.notionDb">Pick the Notion database for your tasks: if you already use Salchi on Windows or Linux, open the <i>Salchi</i> list it created inside your page; if you are starting fresh, create a database with a title column called <b>Tarea</b> and a checkbox called <b>Hecho</b> (Salchi adds the date columns by itself).</li>
+  <li data-i18n="mac.notionShare">On that database: <b>••• → Connections</b> → add your <i>Salchi</i> integration, and copy its link (<b>••• → Copy link</b>).</li>
+  <li data-i18n="mac.notionPaste">In Salchi, paste the <b>token</b> and, in <b>Database ID or link</b>, the link. Press <b>Connect</b>. The token is kept in your Mac's Keychain.</li>
+</ol>
+
+<h2 id="several" data-i18n="n.several">💻💻 On several computers</h2>
+<p data-i18n="g.notionSecond"><b>Another computer?</b> Paste <b>the same token and the same link</b>. Salchi finds the list that already exists and both computers share it: what you add on one shows up on the other within about 20 seconds.</p>
+<p data-i18n="n.phone">On your phone, open the list in the Notion app: it is the same list.</p>
+
+<h2 id="calendar" data-i18n="n.calendar">🗓️ Google Calendar</h2>
+<p data-i18n="g.notionCal"><b>Google Calendar:</b> set up the <a href="https://github.com/claudialbombin/salchi-helper/tree/main/GoogleCalendar">small script</a> once (about 3 minutes). From then on, every task with a date appears in a <i>Salchi 🐕</i> calendar, moves when you change the date and disappears when you tick it off. It runs on Google's servers, so it keeps working while your computer is off.</p>
+
+<h2 id="ai" data-i18n="n.ai">🤖 AI assistants</h2>
+<p data-i18n="n.aiText">An assistant connected to your Notion (like Claude) can add tasks to your list for you: they show up in Salchi like any other task.</p>
+
+<h2 id="switch" data-i18n="g.switch">🔀 Switching between Notion and this computer</h2>
+<p data-i18n="g.switchText">Open ⚙️ settings and pick the other option under <b>Where to keep your tasks</b>. Salchi offers to <b>copy your open tasks</b> across: they are copied, not moved, so they also stay where they were, and tasks the other side already has are not copied twice. Nothing changes if Notion cannot be reached.</p>
+
+<h2 id="help" data-i18n="g.trouble">🩺 Troubleshooting</h2>
+<details><summary data-i18n="g.troubleError">The dog has a red “!” and the list shows an error</summary><p data-i18n="g.troubleErrorText">Hover to read it. Usually it is one of these: no internet connection; the token was pasted incompletely; or the page is not shared with your integration (<b>••• → Connections</b> in Notion).</p></details>
+<details><summary data-i18n="n.troubleList">Salchi made a new list instead of using mine</summary><p data-i18n="n.troubleListText">Paste the link to the <b>page</b> that contains the <i>Salchi</i> list (on Windows and Linux), or the link to the list itself (on a Mac), and make sure that page is shared with the same integration.</p></details>
+</main>
+</main>
+
+<footer>
+  <p><a href="../../" data-i18n="g.footerBack">← Back to Salchi</a></p>
+  <p data-i18n="g.footerMade">Made with 💛 by Claudia López Bombín</p>
+</footer>
+
+<script src="../guide.js"></script>
+</body>
+</html>

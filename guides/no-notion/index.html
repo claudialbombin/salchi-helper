@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your tasks on this computer · salchi</title>
+<meta name="description" content="How Salchi keeps your tasks on your own computer, with no account and nothing to set up.">
+<link rel="icon" href="../../Desktop/build/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Josefin+Sans:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="home" href="../../" data-i18n="g.home" data-i18n-aria="g.homeAria" aria-label="Back to the Salchi page">← salchi</a>
+  <div class="links">
+    <a href="https://github.com/claudialbombin/salchi-helper">GitHub</a>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <img src="../../assets/no-notion.svg" data-i18n-alt="l.imgAlt" alt="The dachshund filing tasks into a box on this computer">
+  <h1 data-i18n="l.title">Your tasks on this computer</h1>
+  <p data-i18n="l.subtitle">No account, nothing to set up, and nothing leaves your computer.</p>
+  <nav class="systems" aria-label="Guides">
+    <span data-i18n="g.fullGuides">Full guides:</span>
+    <a href="../mac/">🍎 Mac</a>
+    <a href="../windows/">🪟 Windows</a>
+    <a href="../linux/">🐧 Linux</a>
+  </nav>
+</section>
+
+<p data-i18n="l.intro">When Salchi asks where to keep your tasks, choose <b>💾 On this computer</b> (<b>On this Mac</b> on a Mac). That's all: type in <b>jot something down…</b> and press <kbd>Enter</kbd>.</p>
+<p class="callout" data-i18n="l.other">Want the same list on several computers and on your phone? <a href="../notion/">Keep your tasks in Notion</a> instead.</p>
+
+<h2 id="where" data-i18n="l.where">📁 Where your tasks are saved</h2>
+<dl class="uses">
+  <dt>🍎 Mac</dt><dd><code>~/Library/Application Support/Salchi/tasks.json</code></dd>
+  <dt>🪟 Windows</dt><dd><code>%APPDATA%\Salchi\tasks.json</code></dd>
+  <dt>🐧 Linux</dt><dd><code>~/.config/Salchi/tasks.json</code></dd>
+</dl>
+<p data-i18n="l.history">The tasks you tick off stay in a history inside the same file, so nothing is lost.</p>
+
+<h2 id="delete" data-i18n="l.delete">🗑️ Deleting tasks</h2>
+<p data-i18n="l.deleteText">Hover a task and click its <b>✕</b>, or right-click it → <b>Delete</b>. Deleted tasks are gone for good; ticked-off ones go to the history.</p>
+
+<h2 id="calendar" data-i18n="n.calendar">🗓️ Google Calendar</h2>
+<p data-i18n="g.localCal"><b>Google Calendar:</b> right-click a task with a date → <b>Add to Google Calendar</b>. Your browser opens the event already filled in (title, day and time): just press <b>Save</b>. Automatic syncing needs Notion, because something has to run in the cloud while your computer is off.</p>
+
+<h2 id="switch" data-i18n="g.switch">🔀 Switching between Notion and this computer</h2>
+<p data-i18n="g.switchText">Open ⚙️ settings and pick the other option under <b>Where to keep your tasks</b>. Salchi offers to <b>copy your open tasks</b> across: they are copied, not moved, so they also stay where they were, and tasks the other side already has are not copied twice. Nothing changes if Notion cannot be reached.</p>
+</main>
+</main>
+
+<footer>
+  <p><a href="../../" data-i18n="g.footerBack">← Back to Salchi</a></p>
+  <p data-i18n="g.footerMade">Made with 💛 by Claudia López Bombín</p>
+</footer>
+
+<script src="../guide.js"></script>
+</body>
+</html>
