@@ -7,6 +7,8 @@ import SwiftUI
 /// opens a menu with every action.
 struct TodoRow: View {
     let item: TodoItem
+    /// Where tasks live; decides the right-click menu.
+    let edition: Edition?
     /// Shown as done while the tick animation runs.
     let done: Bool
     let onComplete: () -> Void
@@ -65,7 +67,7 @@ struct TodoRow: View {
             Button(tr("task.removeDate"), action: onClearDate)
         }
 
-        switch Edition.current {
+        switch edition {
         case .notion:
             if let link = item.calendarURL, let url = URL(string: link) {
                 Button(tr("task.openInGoogleCalendar")) { NSWorkspace.shared.open(url) }
@@ -83,6 +85,8 @@ struct TodoRow: View {
                 Divider()
                 Button(tr("task.delete"), action: onDelete)
             }
+        case nil:
+            EmptyView()
         }
     }
 

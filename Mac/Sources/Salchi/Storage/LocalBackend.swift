@@ -33,11 +33,16 @@ final class LocalBackend: TaskBackend {
     var refreshInterval: TimeInterval? { nil }
     var supportsDelete: Bool { true }
 
-    /// Uses the standard Application Support folder of the current user.
-    init() {
+    /// `~/Library/Application Support/Salchi/tasks.json` for the current user.
+    static var defaultFileURL: URL {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        fileURL = support.appendingPathComponent("Salchi", isDirectory: true).appendingPathComponent("tasks.json")
+        return support.appendingPathComponent("Salchi", isDirectory: true).appendingPathComponent("tasks.json")
+    }
+
+    /// Uses the standard Application Support folder of the current user.
+    init() {
+        fileURL = Self.defaultFileURL
     }
 
     /// Makes sure the folder for `tasks.json` exists.
