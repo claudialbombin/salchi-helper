@@ -129,8 +129,12 @@
   </section>
 
   <section id="settings" hidden>
-    <div class="notion-only">
-      <h3 data-i18n="settings.connectNotion"></h3>
+    <h3 data-i18n="storage.title"></h3>
+    <div class="seg" id="editionPicker">
+      <button data-edition="local" data-i18n="storage.local"></button>
+      <button data-edition="notion" data-i18n="storage.notion"></button>
+    </div>
+    <div class="notion-form">
       <ol>
         <!-- Step 1 contains a link, so app.js builds it around the {link} placeholder. -->
         <li id="notionStep1"></li>
@@ -140,14 +144,30 @@
       <input id="tokenInput" type="password" spellcheck="false">
       <input id="linkInput" type="text" data-i18n-placeholder="settings.linkPlaceholder" spellcheck="false">
     </div>
-    <h3 class="local-only" data-i18n="settings.title"></h3>
+    <p class="note local-form" id="localNote"></p>
+    <label id="copyRow" hidden><input type="checkbox" id="copyInput" checked> <span id="copyLabel"></span></label>
+    <h3 class="gap" data-i18n="settings.title"></h3>
     <label class="language-row"><span data-i18n="settings.language"></span> <select id="languageSelect"></select></label>
     <label><input type="checkbox" id="autostartInput"> <span id="autostartLabel"></span></label>
-    <p class="note local-only" id="localNote"></p>
-    <div class="actions notion-only">
+    <div class="actions">
       <span id="settingsMessage"></span>
-      <button id="saveSettingsButton" data-i18n="settings.save"></button>
+      <button id="saveSettingsButton"></button>
     </div>
+  </section>
+
+  <!-- First start, once the language is chosen: where to keep the tasks. -->
+  <section id="welcome" hidden>
+    <h3 data-i18n="welcome.title"></h3>
+    <p class="note" data-i18n="welcome.question"></p>
+    <button class="choice" id="chooseLocalButton">
+      <b>💾 <span data-i18n="storage.local"></span></b>
+      <span data-i18n="welcome.localDetail"></span>
+    </button>
+    <button class="choice" id="chooseNotionButton">
+      <b>☁️ <span data-i18n="storage.notion"></span></b>
+      <span data-i18n="welcome.notionDetail"></span>
+    </button>
+    <p class="note bad" id="welcomeMessage"></p>
   </section>
 
   <!-- First start: choose a language before anything else. -->

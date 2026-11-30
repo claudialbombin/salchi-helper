@@ -2,7 +2,7 @@
  * @file Entry point of the Salchi desktop app (Windows and Linux).
  *
  * Wires together:
- *   - the task store (Notion or local file, depending on the edition),
+ *   - the task store (Notion or local file, whichever the user chose; see edition.js),
  *   - the floating window with the dachshund,
  *   - the tray icon,
  *   - the IPC channel used by the renderer (see preload.js for the allowed messages).
@@ -13,13 +13,14 @@ const fs = require('fs');
 const path = require('path');
 const { app, ipcMain, shell } = require('electron');
 
-const { Edition, resolveEdition } = require('./edition');
+const { Edition, parseEdition, resolveEdition } = require('./edition');
 const { ConfigStore } = require('./config');
 const autostart = require('./autostart');
 const { normalizeDue, isGoogleCalendarUrl } = require('./due-dates');
 const { NotionClient, extractNotionId } = require('./notion-client');
 const { NotionTaskStore } = require('./stores/notion-task-store');
 const { LocalTaskStore } = require('./stores/local-task-store');
+const { UnsetTaskStore } = require('./stores/unset-task-store');
 const { FloatingWindow } = require('./floating-window');
 const { createTray } = require('./tray');
 const i18n = require('./i18n');
@@ -29,7 +30,6 @@ const POLL_INTERVAL_MS = 20_000;     // background refresh of the Notion list
 const STALE_AFTER_MS = 5_000;        // refresh when the list is opened if older than this
 const MAX_TITLE_LENGTH = 2_000;
 
-const edition = resolveEdition();
 const config = new ConfigStore(app.getPath('userData'));
 const notion = new NotionClient(() => config.getToken());
 
@@ -72,11 +72,13 @@ i18n.setLanguage(config.get('language')
 const startupLocale = chromiumLocale(i18n.language());
 app.commandLine.appendSwitch('lang', startupLocale);
 
+/** @type {Edition | null} Where tasks live; `null` until the user chooses (after the language). */
+let edition = resolveEdition({ argv: process.argv, config, userData: app.getPath('userData') });
 /** @type {import('./stores/task-store').TaskStore} */
 let store;
 /** @type {FloatingWindow} */
 let floating;
-/** @type {{ setPendingCount: (count: number) => void } | null} */
+/** @type {{ setPendingCount: (count: number) => void, relabel: () => void } | null} */
 let tray = null;
 
 /**
@@ -98,6 +100,7 @@ function pushState() {
     autostart: autostart.isEnabled(),
     language: i18n.language(),
     chooseLanguage: floating.ui.chooseLanguage,
+    welcome: floating.ui.welcome,
   });
   tray?.setPendingCount(store.tasks.length);
 }
@@ -142,13 +145,23 @@ function setLanguage(code) {
   if (floating.ui.chooseLanguage) {
     // First run: once the language is chosen, carry on with the usual start-up.
     floating.closeLanguageChooser();
-    if (needsNotionSetup()) floating.openSettings();
+    continueStartup();
   }
   pushState();
 }
 
 /**
- * @returns {boolean} Whether the Notion edition still lacks a token or a page.
+ * What follows the language on first run: ask where to keep the tasks, or finish connecting
+ * Notion, or just show the list if it was pinned.
+ */
+function continueStartup() {
+  if (floating.ui.welcome) floating.setExpanded(true);
+  else if (needsNotionSetup()) floating.openSettings();
+  else if (floating.ui.pinned) floating.setExpanded(true);
+}
+
+/**
+ * @returns {boolean} Whether tasks are meant to live in Notion but it lacks a token or a page.
  */
 function needsNotionSetup() {
   return edition === Edition.NOTION && (!config.getToken() || !config.get('databaseId'));
@@ -187,29 +200,98 @@ function showTaskMenu(id) {
 }
 
 /**
- * Validates and applies the Notion settings form.
+ * Validates the Notion part of the settings form and saves it.
+ *
+ * @param {{ token?: string, link?: string }} form
+ * @throws {Error} With a message for the user when something is missing or wrong.
+ */
+async function connectNotion(form) {
+  const token = String(form.token || '').trim();
+  if (token) config.setToken(token);
+  if (!config.getToken()) throw new Error(t('errors.pasteToken'));
+
+  const link = String(form.link || '').trim();
+  if (link && extractNotionId(link) !== config.get('databaseId')) {
+    const { databaseId, doneProperty } = await notion.resolveTaskDatabase(link);
+    config.set('databaseId', databaseId);
+    config.set('doneProperty', doneProperty);
+  }
+  if (!config.get('databaseId')) throw new Error(t('errors.pasteLink'));
+}
+
+/**
+ * Validates and applies the Notion settings form (without changing where tasks live).
  *
  * @param {{ token?: string, link?: string }} form
  * @returns {Promise<{ ok: true } | { ok: false, error: string }>}
  */
 async function saveNotionSettings(form) {
   try {
-    const token = String(form.token || '').trim();
-    if (token) config.setToken(token);
-    if (!config.getToken()) throw new Error(t('errors.pasteToken'));
-
-    const link = String(form.link || '').trim();
-    if (link && extractNotionId(link) !== config.get('databaseId')) {
-      const { databaseId, doneProperty } = await notion.resolveTaskDatabase(link);
-      config.set('databaseId', databaseId);
-      config.set('doneProperty', doneProperty);
-    }
-    if (!config.get('databaseId')) throw new Error(t('errors.pasteLink'));
-
+    await connectNotion(form);
     store.error = null;
     floating.applyUiPatch({ settings: false });
     store.load();
     return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+/**
+ * @param {Edition | null} which
+ * @returns {import('./stores/task-store').TaskStore} A new, not yet loaded store.
+ */
+function createStore(which) {
+  if (which === Edition.LOCAL) return new LocalTaskStore(app.getPath('userData'));
+  if (which === Edition.NOTION) return new NotionTaskStore(notion, config);
+  return new UnsetTaskStore();
+}
+
+/**
+ * Makes `next` the store the UI shows.
+ *
+ * @param {import('./stores/task-store').TaskStore} next
+ */
+function useStore(next) {
+  store?.removeAllListeners('change');
+  store = next;
+  store.on('change', pushState);
+}
+
+/**
+ * Chooses where tasks live (first run) or switches it (settings), optionally copying the
+ * open tasks across. Nothing changes unless the new place works and the copy succeeds; the
+ * tasks are copied, never moved, so the old place keeps them.
+ *
+ * @param {{ edition?: string, copy?: boolean, token?: string, link?: string }} form
+ * @returns {Promise<{ ok: true, copied: number } | { ok: false, error: string }>}
+ */
+async function chooseEdition(form) {
+  const target = parseEdition(form.edition);
+  if (!target) return { ok: false, error: t('errors.chooseStorage') };
+
+  try {
+    if (target === Edition.NOTION) await connectNotion(form);
+
+    const next = createStore(target);
+    await next.load();
+    if (next.error) throw new Error(next.error);
+
+    let copied = 0;
+    if (form.copy && edition && edition !== target) {
+      if (edition === Edition.NOTION) await store.load(); // copy the latest list
+      const open = store.tasks.filter((task) => !store.isPending(task.id));
+      copied = await next.importTasks(open);
+    }
+
+    edition = target;
+    config.set('edition', target);
+    useStore(next);
+    floating.ui.welcome = false;
+    floating.applyUiPatch({ settings: false });
+    tray?.relabel();
+    pushState();
+    return { ok: true, copied };
   } catch (err) {
     return { ok: false, error: err.message };
   }
@@ -249,6 +331,7 @@ function registerIpc() {
     pushState();
   });
   ipcMain.handle('save-settings', (_event, form) => saveNotionSettings(form || {}));
+  ipcMain.handle('choose-edition', (_event, form) => chooseEdition(form || {}));
 }
 
 /**
@@ -266,10 +349,7 @@ function start() {
     config.set('autostartSet', true);
   }
 
-  store = edition === Edition.LOCAL
-    ? new LocalTaskStore(app.getPath('userData'))
-    : new NotionTaskStore(notion, config);
-  store.on('change', pushState);
+  useStore(createStore(edition));
 
   floating = new FloatingWindow({
     config,
@@ -279,32 +359,32 @@ function start() {
   });
   floating.on('ui-change', pushState);
   floating.on('expand', () => store.refreshIfStale(STALE_AFTER_MS));
+  // First run: the language comes first, then where to keep the tasks.
+  floating.ui.welcome = edition === null;
   floating.on('ready', () => {
     if (!config.get('language')) floating.openLanguageChooser();
-    else if (needsNotionSetup()) floating.openSettings();
-    else if (floating.ui.pinned) floating.setExpanded(true);
+    else continueStartup();
     pushState();
   });
 
   registerIpc();
   floating.create();
 
-  const isNotion = edition === Edition.NOTION;
+  const usesNotion = () => edition === Edition.NOTION;
   tray = createTray({
+    usesNotion,
     iconPath: path.join(__dirname, '..', 'assets', 'tray.png'),
     actions: {
       toggleVisible: () => floating.toggleVisible(),
       openSettings: () => floating.openSettings(),
       quit: () => app.quit(),
-      refresh: isNotion ? () => store.load() : undefined,
-      openInNotion: isNotion
-        ? () => config.get('databaseId') && shell.openExternal(`https://www.notion.so/${config.get('databaseId')}`)
-        : undefined,
+      refresh: () => store.load(),
+      openInNotion: () => config.get('databaseId') && shell.openExternal(`https://www.notion.so/${config.get('databaseId')}`),
     },
   });
 
   store.load();
-  if (isNotion) setInterval(() => store.load(), POLL_INTERVAL_MS);
+  setInterval(() => usesNotion() && store.load(), POLL_INTERVAL_MS);
 }
 
 // Only one Salchi at a time: launching it again just brings the existing one forward.

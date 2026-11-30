@@ -8,7 +8,8 @@
  * Local UI state that never leaves the renderer:
  *   - the date picker (which task it is editing, the visible month…),
  *   - the due date chosen for the task that is being typed,
- *   - the language highlighted in the first-run chooser.
+ *   - the language highlighted in the first-run chooser,
+ *   - where tasks would go if the settings were saved now.
  *
  * Every visible text comes from the string table the main process sends (`onStrings`); the
  * HTML only marks where each string goes with `data-i18n*` attributes.
@@ -288,7 +289,7 @@ function dueUrgency(due) {
  */
 function render(next) {
   state = next;
-  document.body.dataset.edition = state.edition;
+  document.body.dataset.edition = state.edition || 'none';
   document.body.classList.toggle('expanded', state.expanded);
 
   const count = state.tasks.length;
@@ -306,6 +307,7 @@ function render(next) {
     : tr('settings.autostart');
 
   if (state.settings && $('settings').hidden) fillSettings();
+  if (state.settings) renderEditionPicker();
 
   // Close the date picker if the task it was editing is gone (completed elsewhere, say).
   if (picker.target && picker.target !== NEW_TASK && !state.tasks.some((t) => t.id === picker.target)) {
@@ -324,15 +326,18 @@ function render(next) {
  * Shows exactly one of: the language chooser, the settings, the date picker or the task list.
  */
 function updateLayout() {
+  // On first run the language comes first, then where to keep the tasks.
   const choosing = !!state.chooseLanguage;
   const settings = state.settings && !choosing;
-  const pickerOpen = picker.target !== null && !settings && !choosing;
+  const welcome = state.welcome && !choosing && !settings;
+  const pickerOpen = picker.target !== null && !settings && !choosing && !welcome;
   $('languagePanel').hidden = !choosing;
   $('settings').hidden = !settings;
+  $('welcome').hidden = !welcome;
   $('datePanel').hidden = !pickerOpen;
-  $('taskList').hidden = choosing || settings || pickerOpen;
+  $('taskList').hidden = choosing || settings || welcome || pickerOpen;
   // While picking a date for an existing task there is nothing to type.
-  $('addBar').hidden = choosing || settings || (pickerOpen && picker.target !== NEW_TASK);
+  $('addBar').hidden = choosing || settings || welcome || (pickerOpen && picker.target !== NEW_TASK);
 }
 
 /**
@@ -652,34 +657,90 @@ function submitDraft() {
 
 /* ========================================================================== Settings */
 
+/** Where tasks will be kept if the settings are saved now ("notion" or "local"). */
+let settingsEdition = 'local';
+/** Edition to preselect the next time the settings open (set by the welcome screen). */
+let preferredEdition = null;
+
 /**
  * Pre-fills the settings form. The token is never sent back to the renderer, only
  * whether one is stored.
  */
 function fillSettings() {
+  settingsEdition = preferredEdition || state.edition || 'local';
+  preferredEdition = null;
   $('tokenInput').value = '';
   $('tokenInput').placeholder = state.hasToken ? tr('settings.tokenSaved') : tr('settings.tokenPlaceholder');
   $('linkInput').value = state.databaseId ? `https://www.notion.so/${state.databaseId}` : '';
   $('autostartInput').checked = state.autostart;
+  $('copyInput').checked = true;
   $('settingsMessage').textContent = '';
   $('settingsMessage').className = '';
+  renderEditionPicker();
 }
 
 /**
- * Sends the Notion settings and shows the result.
+ * Shows the form for the selected place, and offers to copy the open tasks when the
+ * selection differs from where they live now.
+ */
+function renderEditionPicker() {
+  document.querySelectorAll('#editionPicker button').forEach((button) => {
+    button.classList.toggle('active', button.dataset.edition === settingsEdition);
+  });
+  const switching = settingsEdition !== state.edition;
+  $('settings').querySelector('.notion-form').hidden = settingsEdition !== 'notion';
+  $('settings').querySelector('.local-form').hidden = settingsEdition !== 'local';
+
+  const count = state.tasks.filter((task) => !task.id.startsWith('pending-')).length;
+  $('copyRow').hidden = !(switching && state.edition && count);
+  $('copyLabel').textContent = tr(settingsEdition === 'notion' ? 'storage.copyToNotion' : 'storage.copyToLocal', { count });
+
+  if (!switching) $('saveSettingsButton').textContent = tr(settingsEdition === 'notion' ? 'settings.save' : 'picker.confirm');
+  else $('saveSettingsButton').textContent = tr(settingsEdition === 'notion' ? 'storage.connect' : 'storage.switch');
+}
+
+/**
+ * Saves the settings: either the Notion connection, or a switch to another place.
  */
 async function saveSettings() {
+  if (settingsEdition === state.edition && settingsEdition === 'local') {
+    window.salchi.send('ui', { settings: false });
+    return;
+  }
+
   const button = $('saveSettingsButton');
   const message = $('settingsMessage');
+  const switching = settingsEdition !== state.edition;
+  const copy = switching && !$('copyRow').hidden && $('copyInput').checked;
   button.disabled = true;
   message.className = '';
-  message.textContent = tr('settings.connecting');
+  if (copy) message.textContent = tr('storage.copying');
+  else message.textContent = tr(settingsEdition === 'notion' ? 'settings.connecting' : 'storage.switching');
 
-  const result = await window.salchi.saveSettings({ token: $('tokenInput').value, link: $('linkInput').value });
+  const form = { token: $('tokenInput').value, link: $('linkInput').value };
+  const result = switching
+    ? await window.salchi.chooseEdition({ ...form, edition: settingsEdition, copy })
+    : await window.salchi.saveSettings(form);
 
   button.disabled = false;
   message.className = result.ok ? '' : 'bad';
   message.textContent = result.ok ? '' : result.error;
+}
+
+/**
+ * First run: keeps the tasks on this computer right away, or opens the Notion form.
+ *
+ * @param {'local' | 'notion'} edition
+ */
+async function chooseFromWelcome(edition) {
+  $('welcomeMessage').textContent = '';
+  if (edition === 'notion') {
+    preferredEdition = 'notion';
+    window.salchi.send('ui', { settings: true });
+    return;
+  }
+  const result = await window.salchi.chooseEdition({ edition });
+  if (!result.ok) $('welcomeMessage').textContent = result.error;
 }
 
 /* ========================================================================== Dragging */
@@ -770,6 +831,17 @@ function bindEvents() {
   });
   $('draftDueChip').onclick = () => openPicker(NEW_TASK);
   $('draftDateButton').onclick = () => (picker.target === NEW_TASK ? closePicker() : openPicker(NEW_TASK));
+
+  // Where to keep the tasks: first-run choice and settings.
+  $('chooseLocalButton').onclick = () => chooseFromWelcome('local');
+  $('chooseNotionButton').onclick = () => chooseFromWelcome('notion');
+  document.querySelectorAll('#editionPicker button').forEach((button) => {
+    button.onclick = () => {
+      settingsEdition = button.dataset.edition;
+      $('settingsMessage').textContent = '';
+      renderEditionPicker();
+    };
+  });
 
   // Settings.
   $('saveSettingsButton').onclick = saveSettings;

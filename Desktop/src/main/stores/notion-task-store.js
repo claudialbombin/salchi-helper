@@ -119,6 +119,15 @@ class NotionTaskStore extends TaskStore {
   }
 
   /**
+   * @protected
+   * @param {string} title
+   * @param {string | null} due
+   */
+  async createImported(title, due) {
+    await this.client.createTask(this.databaseId, title, due);
+  }
+
+  /**
    * @param {import('./task-store').Task} task
    * @param {{ openExternal: (url: string) => void }} helpers
    */
