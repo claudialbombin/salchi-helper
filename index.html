@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>salchi</title>
+<meta name="description" content="Salchi is a tiny dachshund that floats above everything on your screen and keeps your to-do list in sight.">
+<link rel="icon" href="Desktop/build/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Josefin+Sans:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #fdf1cf;       /* warm cream page */
+    --board: #e2c98f;      /* desk / board */
+    --board-edge: #a36130; /* wood edge, button border */
+    --ink: #3b2a1f;        /* text */
+    --ink-soft: #6e3d1c;
+    --paper: #fff8ea;
+    --note-yellow: #f7e2a0;  --note-yellow-edge: #c58b17;
+    --note-blue:   #d2d4ee;  --note-blue-edge:   #4e5aa8;
+    --note-green:  #d6d273;  --note-green-edge:  #5e5626;
+    --note-pink:   #f3d0c4;  --note-pink-edge:   #c0392b;
+    --btn: #fff8ea; --btn-hover: #f7e2a0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: "Jost", "Futura", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%233b2a1f'%3E%3Cellipse cx='14' cy='19' rx='6' ry='5'/%3E%3Cellipse cx='6' cy='11' rx='2.6' ry='3.3'/%3E%3Cellipse cx='11' cy='6.5' rx='2.6' ry='3.3'/%3E%3Cellipse cx='17' cy='6.5' rx='2.6' ry='3.3'/%3E%3Cellipse cx='22' cy='11' rx='2.6' ry='3.3'/%3E%3C/g%3E%3C/svg%3E") 4 4, auto;
+  }
+  a, button, .sn-card { cursor: pointer; }
+  img { max-width: 100%; }
+
+  /* ---------- top nav (back to my site) ---------- */
+  .topnav {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 90%; max-width: 1140px; height: 64px; margin: 0 auto;
+    font-family: "Lexend", sans-serif; font-size: 17px;
+  }
+  .topnav a { color: var(--ink); text-decoration: none; transition: color .2s ease; }
+  .topnav a:hover { color: var(--board-edge); }
+  .topnav .home { font-weight: 600; }
+  .topnav .links { display: flex; gap: 28px; font-weight: 500; }
+
+  /* ---------- hero: the desk board ---------- */
+  .board-wrap { position: relative; width: 75%; margin: 36px auto 100px; }
+  .board {
+    position: relative; aspect-ratio: 16 / 10; width: 100%;
+    background: var(--board); border: 8px solid var(--board-edge); border-radius: 10px;
+    overflow: hidden;
+  }
+  .board::before { /* faint dotted texture, like a cork board */
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(163, 97, 48, .18) 1.6px, transparent 1.8px);
+    background-size: 26px 26px;
+  }
+  .pinned {
+    position: absolute; width: 13%; aspect-ratio: 1; border: 6px solid; border-radius: 4px 4px 34% 4px;
+    font-family: "Lexend", sans-serif; font-weight: 600; font-size: clamp(10px, 1.25vw, 20px);
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px;
+    box-shadow: 0 6px 0 rgba(59, 42, 31, .12);
+  }
+  .pinned::after { /* the pin */
+    content: ""; position: absolute; top: -14%; left: 50%; transform: translateX(-50%);
+    width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); border: 5px solid currentColor;
+  }
+  .p1 { top: 10%; left: 7%;  transform: rotate(-5deg); background: var(--note-yellow); border-color: var(--note-yellow-edge); color: var(--note-yellow-edge); }
+  .p2 { bottom: 12%; left: 10%; transform: rotate(4deg); background: var(--note-blue); border-color: var(--note-blue-edge); color: var(--note-blue-edge); }
+  .p3 { top: 12%; right: 8%; transform: rotate(6deg); background: var(--note-green); border-color: var(--note-green-edge); color: var(--note-green-edge); }
+  .p4 { bottom: 14%; right: 11%; transform: rotate(-4deg); background: var(--note-pink); border-color: var(--note-pink-edge); color: var(--note-pink-edge); }
+  .p0 { top: 5%; left: 50%; transform: translateX(-50%) rotate(-3deg); background: var(--paper); border-color: var(--board-edge); color: var(--board-edge);
+        flex-direction: column; gap: 0; padding: 14px 4px 4px; width: 15%; }
+  .p0 svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .p0 span { font-size: .95em; }
+  .wave { transform-box: fill-box; transform-origin: 30% 95%; animation: wave 1.4s ease-in-out infinite; }
+  @keyframes wave { 0%, 60%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-22deg); } 20%, 40% { transform: rotate(14deg); } }
+  .face-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: face-blink 4.5s infinite; }
+  @keyframes face-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.15); } }
+  @media (prefers-reduced-motion: reduce) { .wave, .face-blink { animation: none; } }
+  .pinned span { color: var(--ink); }
+  .done span { text-decoration: line-through; text-decoration-thickness: 3px; }
+
+  .main-header {
+    position: absolute; top: 53%; left: 50%; transform: translate(-50%, -50%);
+    width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center;
+    font-family: "Lexend", sans-serif; color: var(--ink);
+  }
+  .main-header h1 { margin: 0; font-weight: 600; font-size: 64px; line-height: 1.1; }
+  .introduction { margin: 12px 0 0; font-weight: 400; font-size: 20px; line-height: 26px; width: 50%; }
+  .open-button {
+    background: var(--btn); border: 6px solid var(--board-edge); border-radius: 100px;
+    color: var(--ink); font-family: "Lexend", sans-serif; font-weight: 500; font-size: 24px;
+    width: 30%; padding: 18px 0; margin-top: 24px; text-decoration: none; display: inline-block;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .open-button:hover { background: var(--btn-hover); transform: translateY(-2px); }
+  .scroll-hint {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    background: none; border: 0; padding: 0;
+  }
+  .scroll-text { font-family: "Lexend", sans-serif; font-weight: 500; font-size: 18px; color: var(--ink); white-space: nowrap; }
+  .scroll-line { width: 6px; height: 56px; background: var(--board-edge); border-radius: 3px 3px 0 0; }
+
+  /* ---------- specs ---------- */
+  .specs-row { display: flex; justify-content: center; gap: 48px; margin: 48px 240px 0; flex-wrap: wrap; }
+  .specs { list-style: none; margin: 0; padding: 0; text-align: start; }
+  .specs p { margin: 12px 0; }
+  .specs-title { font-family: "Josefin Sans", sans-serif; font-size: 18px; font-weight: 600; }
+  .specs-list { font-size: 18px; }
+
+  /* ---------- case study body ---------- */
+  .header-2 { font-family: "Josefin Sans", sans-serif; font-weight: 600; font-size: 36px; margin: 64px 240px 0; text-align: left; }
+  .overview { font-size: 24px; line-height: 36px; margin: 48px 240px 0; text-align: start; }
+  .overview b { font-weight: 500; color: var(--ink-soft); }
+  .overview ul { list-style: none; padding: 0; margin: 12px 0 0; }
+  .figure { display: block; margin: 48px auto 0; width: calc(100% - 480px); }
+  .figure img { width: 100%; display: block; }
+
+  .row { display: flex; align-items: center; gap: 100px; margin: 40px 240px; }
+  .row .overview { margin: 0; flex: 1; }
+  .row .art { flex-shrink: 0; width: 38vw; }
+  .row.flip { flex-direction: row-reverse; }
+
+  /* sticky-note principle cards (like the Key Focus Areas poster) */
+  .notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 64px 240px 0; }
+  .note {
+    position: relative; border: 8px solid; border-radius: 6px 6px 22% 6px; padding: 48px 20px 36px;
+    text-align: center; color: var(--ink);
+  }
+  .note::before {
+    content: ""; position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+    width: 44px; height: 44px; border-radius: 50%; border: 8px solid; background: var(--paper);
+    border-color: inherit;
+  }
+  .note h3 { font-family: "Lexend", sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin: 0 0 14px; }
+  .note p { font-family: "Lexend", sans-serif; font-size: 17px; line-height: 1.45; margin: 0; }
+  .n-yellow { background: var(--note-yellow); border-color: var(--note-yellow-edge); }
+  .n-blue   { background: var(--note-blue);   border-color: var(--note-blue-edge); }
+  .n-green  { background: var(--note-green); border-color: var(--note-green-edge); }
+  .n-pink   { background: var(--note-pink);  border-color: var(--note-pink-edge); }
+
+  /* flip cards (the two editions) */
+  .sn-row { display: flex; gap: 32px; margin: 48px 240px 0; justify-content: center; }
+  .sn-card { flex: 1; min-width: 0; perspective: 1200px; }
+  .sn-card-inner { position: relative; width: 100%; transition: transform .45s ease; transform-style: preserve-3d; }
+  .sn-card.is-flipped .sn-card-inner { transform: rotateY(180deg); }
+  .sn-card:hover .sn-card-inner { transform: rotateY(10deg); }
+  .sn-card.is-flipped:hover .sn-card-inner { transform: rotateY(170deg); }
+  .sn-face {
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--paper); border: 8px solid var(--board-edge); border-radius: 18px;
+    padding: 24px; text-align: center; min-height: 100%;
+  }
+  .sn-back { position: absolute; inset: 0; transform: rotateY(180deg); text-align: start; display: flex; flex-direction: column; justify-content: center; }
+  .sn-face img { width: 100%; display: block; }
+  .sn-face h3 { font-family: "Lexend", sans-serif; font-weight: 600; font-size: 26px; margin: 16px 0 4px; }
+  .sn-face .hint { font-family: "Lexend", sans-serif; font-size: 15px; opacity: .7; margin: 0; }
+  .sn-face ul { list-style: none; padding: 0; margin: 0; font-size: 20px; line-height: 32px; }
+  .sn-face ul li { margin: 4px 0; }
+
+  /* downloads */
+  .dl { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .dl a {
+    font-family: "Lexend", sans-serif; font-weight: 500; font-size: 16px; color: var(--ink); text-decoration: none;
+    background: var(--btn); border: 4px solid var(--board-edge); border-radius: 100px; padding: 8px 18px;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .dl a:hover { background: var(--btn-hover); transform: translateY(-2px); }
+  .small { font-size: 18px; line-height: 26px; opacity: .8; display: block; margin-top: 12px; }
+  .small a { color: inherit; }
+
+  .thanks { margin-bottom: 40px; }
+  footer {
+    margin-top: 100px; padding: 40px 24px 56px; text-align: center; border-top: 6px solid var(--board);
+    font-family: "Lexend", sans-serif; font-size: 16px;
+  }
+  footer a { color: var(--ink); font-weight: 500; }
+  footer p { margin: 8px 0; }
+
+  /* scroll reveal, as on the reference page */
+  .reveal { position: relative; transform: translateY(100px); opacity: 0; transition: all 1s ease; }
+  .reveal.active { transform: translateY(0); opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transform: none; opacity: 1; transition: none; }
+    .sn-card-inner { transition: none; }
+  }
+
+  /* ---------- medium screens ---------- */
+  @media (max-width: 1595px) {
+    .main-header h1 { font-size: 52px; }
+    .open-button { font-size: 18px; }
+    .header-2, .overview, .row, .specs-row, .notes, .sn-row { margin-left: 140px; margin-right: 140px; }
+    .figure { width: calc(100% - 280px); }
+    .note h3 { font-size: 20px; } .note p { font-size: 15px; }
+  }
+  @media (max-width: 1100px) {
+    .notes { grid-template-columns: repeat(2, 1fr); row-gap: 56px; }
+    .row { gap: 48px; }
+  }
+
+  /* ---------- mobile (<= 795px, same breakpoint as the reference) ---------- */
+  @media (max-width: 795px) {
+    .board-wrap { width: 90%; margin: 20px auto 100px; }
+    .topnav { font-size: 15px; height: 56px; }
+    .topnav .links { gap: 16px; }
+    .board { aspect-ratio: 3 / 4; border-width: 6px; }
+    .pinned { width: 24%; border-width: 4px; font-size: 12px; }
+    .p0 { width: 27%; }
+    .pinned::after { border-width: 3px; }
+    .p1 { top: 5%; left: 6%; } .p3 { top: 6%; right: 6%; }
+    .p2 { bottom: 6%; left: 6%; } .p4 { bottom: 7%; right: 6%; }
+    .main-header { width: 86%; top: 50%; }
+    .main-header h1 { font-size: 36px; }
+    .introduction { width: 100%; font-size: 18px; }
+    .open-button { width: 70%; font-size: 18px; padding: 12px 0; border-width: 4px; }
+    .scroll-hint { bottom: -84px; }
+    .scroll-text { font-size: 15px; } .scroll-line { height: 36px; }
+
+    .specs-row { margin: 24px 24px 0; justify-content: flex-start; gap: 0; flex-direction: column; }
+    .specs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .specs p { margin: 4px 0; font-size: 14px; }
+    .specs-title { font-size: 14px; }
+
+    .header-2 { font-size: 24px; margin: 36px 24px 0; }
+    .overview { font-size: 18px; line-height: 28px; margin: 24px 24px 0; }
+    .figure { width: calc(100% - 48px); margin-top: 24px; }
+    .row, .row.flip { flex-direction: column; gap: 24px; margin: 32px 24px; }
+    .row .art { width: 100%; }
+    .notes { grid-template-columns: 1fr 1fr; gap: 40px 12px; margin: 48px 24px 0; }
+    .note { border-width: 5px; padding: 30px 10px 22px; }
+    .note::before { width: 30px; height: 30px; border-width: 5px; top: -18px; }
+    .note h3 { font-size: 16px; } .note p { font-size: 13px; }
+    .sn-row { flex-direction: column; margin: 32px 24px 0; gap: 20px; }
+    .sn-face { border-width: 5px; padding: 16px; }
+    .sn-face ul { font-size: 15px; line-height: 22px; }
+    .sn-face h3 { font-size: 20px; }
+    .dl a { font-size: 14px; border-width: 3px; padding: 6px 14px; }
+    .small { font-size: 15px; line-height: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="home" href="https://claudialbombin.github.io/">← Claudia López</a>
+  <div class="links">
+    <a href="#get-salchi">Download</a>
+    <a href="https://github.com/claudialbombin/salchi-helper">GitHub</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<div class="board-wrap">
+  <div class="board" role="img" aria-label="A desk board with sticky notes pinned to it">
+    <div class="pinned p0">
+      <svg viewBox="0 4 108 78" aria-hidden="true">
+        <ellipse cx="27" cy="40" rx="9" ry="20" fill="#6e3d1c" transform="rotate(12 27 40)"/>
+        <ellipse cx="73" cy="40" rx="9" ry="20" fill="#6e3d1c" transform="rotate(-12 73 40)"/>
+        <ellipse cx="50" cy="36" rx="25" ry="23" fill="#a36130"/>
+        <ellipse cx="50" cy="52" rx="14" ry="9" fill="#d6a16b"/>
+        <ellipse cx="50" cy="47.5" rx="5.5" ry="4" fill="#111"/>
+        <path d="M44 55 q6 6 12 0" fill="none" stroke="#3b2a1f" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="face-blink"><rect x="37" y="28" width="6" height="8" rx="3" fill="#111"/><rect x="57" y="28" width="6" height="8" rx="3" fill="#111"/></g>
+        <ellipse cx="38" cy="44" rx="3.5" ry="2" fill="#e07a5f" opacity=".45"/>
+        <ellipse cx="62" cy="44" rx="3.5" ry="2" fill="#e07a5f" opacity=".45"/>
+        <g class="wave">
+          <rect x="87" y="48" width="11" height="26" rx="5.5" fill="#a36130"/>
+          <ellipse cx="92.5" cy="47" rx="8" ry="7" fill="#a36130"/>
+          <path d="M89.5 42.5 v4 M92.5 41.5 v4.5 M95.5 42.5 v4" stroke="#6e3d1c" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span>hi!</span>
+    </div>
+    <div class="pinned p1"><span>gym<br>18:00</span></div>
+    <div class="pinned p2 done"><span>TFG</span></div>
+    <div class="pinned p3"><span>call<br>mum</span></div>
+    <div class="pinned p4"><span>3 left</span></div>
+  </div>
+  <div class="main-header">
+    <h1>salchi</h1>
+    <p class="introduction">your to-do list, always in sight</p>
+    <a class="open-button" href="#get-salchi">get your salchi</a>
+  </div>
+  <button class="scroll-hint" type="button" onclick="document.getElementById('specs').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})">
+    <span class="scroll-text">scroll to meet salchi</span>
+    <span class="scroll-line"></span>
+  </button>
+</div>
+
+<!-- ============ SPECS ============ -->
+<div class="specs-row" id="specs">
+  <ul class="specs"><li><p class="specs-title">Project Type:</p></li><li><p class="specs-list">Personal</p></li></ul>
+  <ul class="specs"><li><p class="specs-title">Role:</p></li><li><p class="specs-list">Designer, Developer, Illustrator</p></li></ul>
+  <ul class="specs"><li><p class="specs-title">Timeline:</p></li><li><p class="specs-list">October 2026</p></li></ul>
+  <ul class="specs"><li><p class="specs-title">Built with:</p></li><li><p class="specs-list">Swift, Electron, Notion API</p></li></ul>
+</div>
+
+<!-- ============ STORY ============ -->
+<h2 class="header-2 reveal">Project Overview</h2>
+<div class="overview reveal">
+  Salchi is a tiny dachshund that sits on top of everything on your screen, typing away at its laptop.
+  The sticky note on the laptop tells you how many tasks are left. Hover over it and the whole list opens.
+</div>
+<div class="figure reveal"><img src="assets/hero.svg" alt="Salchi, a dachshund typing your to-do list at a tiny desk"></div>
+
+<h2 class="header-2 reveal">The Problem</h2>
+<div class="overview reveal">
+  <b>Checking your to-do list shouldn't be another to-do.</b> Most task apps live in a tab or a window you have to
+  remember to open. Out of sight, out of mind: the list stops being looked at, and then it stops being useful.
+</div>
+
+<h2 class="header-2 reveal">Key Focus Areas</h2>
+<div class="overview reveal">The principles behind every decision:</div>
+<div class="notes reveal">
+  <div class="note n-yellow"><h3>Always in sight</h3><p>Floats above every app, on every desktop, even over full-screen windows.</p></div>
+  <div class="note n-blue"><h3>One glance</h3><p>The sticky note on the dog's laptop is your counter. Hover to see the list.</p></div>
+  <div class="note n-green"><h3>Out of the way</h3><p>Drag it anywhere, even flush against the edge of the screen.</p></div>
+  <div class="note n-pink"><h3>Your list, your way</h3><p>Keep tasks in Notion, or in a small file on your own computer.</p></div>
+</div>
+
+<h2 class="header-2 reveal">A Dog At Its Desk</h2>
+<div class="overview reveal">
+  Hover over Salchi and the list opens; move away and it folds back. Pin 📌 it when you want it to stay open.
+  <br><br>
+  Give any task a day, and a time if you like. <b>Overdue tasks turn red, today's turn orange</b>, and the list sorts itself.
+</div>
+
+<h2 class="header-2 reveal">Two Editions</h2>
+<div class="overview reveal">
+  Every platform comes in two flavours that share all of their code. The only difference is <b>where your tasks live</b>.
+  Click a card to see what each one gives you!
+</div>
+<div class="sn-row reveal" id="editions">
+  <div class="sn-card is-flipped" role="button" tabindex="0" aria-label="With Notion edition, click to flip">
+    <div class="sn-card-inner">
+      <div class="sn-face sn-front">
+        <img src="assets/with-notion.svg" alt="The dachshund carrying a task between a laptop and a phone">
+        <h3>With Notion</h3><p class="hint">your tasks live in a Notion database</p>
+      </div>
+      <div class="sn-face sn-back">
+        <ul>
+          <li>☁️ The same list on every computer and on your phone</li>
+          <li>🗓️ Automatic Google Calendar sync</li>
+          <li>🤖 AI assistants with Notion access can add tasks</li>
+          <li>🔑 Needs a free Notion account and a 3-minute setup</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sn-card is-flipped" role="button" tabindex="0" aria-label="No Notion edition, click to flip">
+    <div class="sn-card-inner">
+      <div class="sn-face sn-front">
+        <img src="assets/no-notion.svg" alt="The dachshund filing tasks into a box on this computer">
+        <h3>No Notion</h3><p class="hint">your tasks stay in a small file on your computer</p>
+      </div>
+      <div class="sn-face sn-back">
+        <ul>
+          <li>⚡ Install and go: no accounts, no setup</li>
+          <li>🔒 Nothing leaves your computer</li>
+          <li>🗓️ Add any task to Google Calendar in one click</li>
+          <li>🗑️ Delete tasks straight from Salchi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overview reveal">
+  Using Salchi on two computers? Install <b>With Notion</b> on both and connect them to the same Notion page: they will share one list.
+</div>
+
+<h2 class="header-2 reveal">In Your Calendar Too</h2>
+<div class="row flip reveal">
+  <div class="overview">
+    Dated tasks can show up in your Google Calendar. With Notion, a small script keeps a <i>Salchi 🐕</i> calendar in
+    sync and removes tasks when you tick them off. Without Notion, right-click a dated task and add it in one click.
+  </div>
+  <img class="art" src="assets/google-calendar.svg" alt="The dachshund pinning a task to a calendar">
+</div>
+
+<!-- ============ DOWNLOADS ============ -->
+<h2 class="header-2 reveal" id="get-salchi">Get Your Salchi</h2>
+<div class="row reveal">
+  <div class="overview">
+    🍎 <b>Mac</b> (macOS 13+)
+    <div class="dl">
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip">With Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-sin-Notion-mac.zip">No Notion</a>
+    </div>
+    <span class="small">Drag it to Applications. If macOS blocks it: System Settings → Privacy &amp; Security → Open Anyway.
+      <a href="Mac/">Full guide</a></span>
+  </div>
+  <img class="art" src="assets/mac.svg" alt="Salchi floating over a Mac desktop">
+</div>
+<div class="row flip reveal">
+  <div class="overview">
+    🪟 <b>Windows</b> (10 and 11)
+    <div class="dl">
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup-con-Notion.exe">With Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup-sin-Notion.exe">No Notion</a>
+    </div>
+    <span class="small">If SmartScreen appears: More info → Run anyway. Salchi starts with Windows from then on.
+      <a href="Windows/">Full guide</a></span>
+  </div>
+  <img class="art" src="assets/windows.svg" alt="Salchi floating over Windows">
+</div>
+<div class="row reveal">
+  <div class="overview">
+    🐧 <b>Linux</b> (x64)
+    <div class="dl">
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi-con-Notion_amd64.deb">.deb · With Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi-sin-Notion_amd64.deb">.deb · No Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-con-Notion.AppImage">AppImage · With Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-sin-Notion.AppImage">AppImage · No Notion</a>
+    </div>
+    <span class="small">Ubuntu, Debian, Mint: use the .deb. Any other distro: make the AppImage executable and double-click it.
+      <a href="Linux/">Full guide</a></span>
+  </div>
+  <img class="art" src="assets/linux.svg" alt="Installing Salchi from a Linux terminal">
+</div>
+
+<!-- ============ HOW IT'S BUILT ============ -->
+<h2 class="header-2 reveal">Technical Implementation</h2>
+<div class="overview reveal">
+  Salchi is three small apps that look and behave the same, plus an optional cloud helper.
+  <br><br>
+  <ul>
+    <li>• <b>Mac app</b> in Swift, SwiftUI and AppKit: a borderless panel that never steals focus, plus a menu-bar counter</li>
+    <li>• <b>Desktop app</b> in Electron: one code base for Windows and Linux, packaged as an installer, an AppImage and a .deb</li>
+    <li>• <b>Calendar sync</b> in Google Apps Script, mirroring dated Notion tasks into Google Calendar</li>
+  </ul>
+</div>
+<div class="figure reveal"><img src="assets/workshop.svg" alt="The dachshund with a hard hat, building Salchi among spinning gears"></div>
+
+<h2 class="header-2 reveal">Design Choices</h2>
+<div class="overview reveal">
+  <ul>
+    <li>• <b>One code base per platform, two editions each.</b> The edition is chosen when the app is packaged; the rest of the app talks to a single "task store" with a Notion and a local-file version.</li>
+    <li>• <b>Optimistic updates.</b> Adding, ticking or dating a task updates the screen instantly, and rolls back if saving fails.</li>
+    <li>• <b>Hover that never gets stuck.</b> The window grows and shrinks under the cursor, so the apps watch the cursor themselves instead of trusting enter/leave events alone.</li>
+    <li>• <b>Tested end to end.</b> The desktop app has automated tests that drive the real interface against a fake Notion.</li>
+  </ul>
+</div>
+
+<div class="overview thanks reveal">
+  Thank you for meeting Salchi! If you have any thoughts, feedback, or spot any bugs,
+  <a href="https://github.com/claudialbombin/salchi-helper/issues" style="color: inherit">send them my way</a> :)
+</div>
+
+<footer>
+  <p><a href="https://github.com/claudialbombin/salchi-helper">Salchi on GitHub</a></p>
+  <p>Made with 💛 by Claudia López Bombín · no dachshunds were harmed in the making of this app</p>
+</footer>
+
+<script>
+  // Scroll reveal (same behaviour as the reference page).
+  function reveal() {
+    var els = document.querySelectorAll('.reveal');
+    for (var i = 0; i < els.length; i++) {
+      var top = els[i].getBoundingClientRect().top;
+      if (top < window.innerHeight - 150) els[i].classList.add('active');
+      else els[i].classList.remove('active');
+    }
+  }
+  window.addEventListener('scroll', reveal, { passive: true });
+  window.addEventListener('resize', reveal);
+  reveal();
+
+  // Edition cards: start face-down, flip up one by one when they come into view; click to flip.
+  var cards = document.querySelectorAll('.sn-card');
+  cards.forEach(function (card) {
+    function toggle() { card.classList.toggle('is-flipped'); }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      cards.forEach(function (card, i) {
+        setTimeout(function () { card.classList.remove('is-flipped'); }, 100 + 150 * i);
+      });
+      io.disconnect();
+    }, { threshold: 0.3 });
+    io.observe(document.getElementById('editions'));
+  } else {
+    cards.forEach(function (card) { card.classList.remove('is-flipped'); });
+  }
+</script>
+</body>
+</html>
