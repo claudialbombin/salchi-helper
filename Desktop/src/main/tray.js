@@ -11,8 +11,8 @@ const { t } = require('./i18n');
  * @property {() => void} toggleVisible
  * @property {() => void} openSettings
  * @property {() => void} quit
- * @property {() => void} [refresh] - Notion edition only.
- * @property {() => void} [openInNotion] - Notion edition only.
+ * @property {() => void} refresh - Shown only while tasks live in Notion.
+ * @property {() => void} openInNotion - Shown only while tasks live in Notion.
  */
 
 /**
@@ -21,18 +21,20 @@ const { t } = require('./i18n');
  * @param {object} options
  * @param {string} options.iconPath
  * @param {TrayActions} options.actions
+ * @param {() => boolean} options.usesNotion - Whether tasks currently live in Notion.
  * @returns {{ setPendingCount: (count: number) => void, relabel: () => void }}
  */
-function createTray({ iconPath, actions }) {
+function createTray({ iconPath, actions, usesNotion }) {
   const tray = new Tray(nativeImage.createFromPath(iconPath));
   let pendingCount = 0;
 
-  /** Builds the menu in the current language. */
+  /** Builds the menu in the current language, for wherever the tasks live now. */
   const buildMenu = () => {
+    const notion = usesNotion();
     const template = [{ label: t('tray.toggle'), click: actions.toggleVisible }];
-    if (actions.refresh) template.push({ label: t('header.reload'), click: actions.refresh });
+    if (notion) template.push({ label: t('header.reload'), click: actions.refresh });
     template.push({ label: t('tray.settings'), click: actions.openSettings });
-    if (actions.openInNotion) template.push({ label: t('tray.openList'), click: actions.openInNotion });
+    if (notion) template.push({ label: t('tray.openList'), click: actions.openInNotion });
     template.push({ type: 'separator' }, { label: t('tray.quit'), click: actions.quit });
     tray.setContextMenu(Menu.buildFromTemplate(template));
   };
@@ -56,7 +58,7 @@ function createTray({ iconPath, actions }) {
       updateTooltip();
     },
 
-    /** Rebuilds the menu and tooltip after the language changes. */
+    /** Rebuilds the menu and tooltip after the language or the place of the tasks changes. */
     relabel() {
       buildMenu();
       updateTooltip();

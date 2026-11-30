@@ -2,25 +2,19 @@
 #
 # Builds Salchi.app from the Swift package.
 #
-#   ./build_app.sh           Notion edition  → Salchi.app
-#   ./build_app.sh --local   Local edition   → Salchi sin Notion.app (tasks stay on this Mac)
+#   ./build_app.sh
+#
+# There is a single app: the first time it opens, it asks for the language and then whether
+# to keep the tasks on this Mac or in Notion (both can be changed later in the settings).
 #
 # If a previous copy is in /Applications it is replaced and relaunched. A zip ready to share
-# with someone else is saved in "With Notion/" or "No Notion/".
+# with someone else is saved next to this script as Salchi-mac.zip.
 
 set -euo pipefail
 cd "$(dirname "$0")"
 
-EDITION="notion"
 APP_NAME="Salchi"
 BUNDLE_ID="com.claudia.salchi"
-SHARE_DIR="With Notion"
-if [[ "${1:-}" == "--local" ]]; then
-  EDITION="local"
-  APP_NAME="Salchi sin Notion"
-  BUNDLE_ID="com.claudia.salchi.local"   # separate settings from the Notion edition
-  SHARE_DIR="No Notion"
-fi
 APP="$APP_NAME.app"
 
 # A moved folder leaves the build cache pointing at the old path: clean it and retry.
@@ -50,12 +44,11 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleIconFile</key><string>Salchi</string>
   <key>CFBundleExecutable</key><string>Salchi</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.2</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>2.0.0</string>
+  <key>CFBundleVersion</key><string>3</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
-  <key>SalchiEdition</key><string>$EDITION</string>
 </dict>
 </plist>
 PLIST
@@ -64,8 +57,7 @@ PLIST
 codesign --force --deep -s - "$APP"
 
 # Zip for sharing; ditto keeps the bundle's metadata intact.
-mkdir -p "$SHARE_DIR"
-ZIP="$SHARE_DIR/${APP_NAME// /-}-mac.zip"
+ZIP="$APP_NAME-mac.zip"
 rm -f "$ZIP"
 ditto -c -k --keepParent "$APP" "$ZIP"
 
@@ -80,3 +72,10 @@ fi
 echo ""
 echo "Done: $(pwd)/$APP"
 echo "Shareable zip: $(pwd)/$ZIP"
+
+# Versions 1.x had a separate app for keeping tasks on this Mac. The new app finds those
+# tasks by itself, so the old one is no longer needed.
+if [ -d "/Applications/Salchi sin Notion.app" ]; then
+  echo ""
+  echo "Note: /Applications/Salchi sin Notion.app is from an older version and can be deleted."
+fi

@@ -68,5 +68,21 @@
   "dog.pending": "बाकी: {count}",
   "autostart.comment": "कामों के लिए आपका छोटा डैशहंड",
   "language.choose": "अपनी भाषा चुनें",
-  "language.continue": "आगे बढ़ें"
+  "language.continue": "आगे बढ़ें",
+  "welcome.title": "नमस्ते! मैं Salchi हूँ 🐕",
+  "welcome.question": "तुम्हारे काम कहाँ सहेजूँ? तुम इसे कभी भी ⚙ सेटिंग्स में बदल सकते हो।",
+  "welcome.localDetail": "न खाता, न सेटअप: अभी शुरू करो। तुम्हारे काम यहीं रहेंगे।",
+  "welcome.notionDetail": "तुम्हारे सभी कंप्यूटरों और फ़ोन पर एक ही सूची। Notion खाते की ज़रूरत है।",
+  "storage.title": "काम कहाँ सहेजें",
+  "storage.local": "इस कंप्यूटर पर",
+  "storage.mac": "इस Mac पर",
+  "storage.notion": "Notion में",
+  "storage.copyToNotion": "मेरे बाकी काम ({count}) Notion में कॉपी करो (वे जहाँ हैं वहाँ भी रहेंगे)",
+  "storage.copyToLocal": "मेरे बाकी काम ({count}) इस कंप्यूटर पर कॉपी करो (वे जहाँ हैं वहाँ भी रहेंगे)",
+  "storage.copyToMac": "मेरे बाकी काम ({count}) इस Mac पर कॉपी करो (वे जहाँ हैं वहाँ भी रहेंगे)",
+  "storage.connect": "जोड़ें",
+  "storage.switch": "बदलें",
+  "storage.copying": "काम कॉपी हो रहे हैं…",
+  "storage.switching": "बदल रहे हैं…",
+  "errors.chooseStorage": "पहले चुनो कि काम कहाँ सहेजने हैं।"
 }

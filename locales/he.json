@@ -68,5 +68,21 @@
   "dog.pending": "נשארו: {count}",
   "autostart.comment": "התחש הקטן שלך למשימות",
   "language.choose": "בחירת שפה",
-  "language.continue": "המשך"
+  "language.continue": "המשך",
+  "welcome.title": "היי! אני Salchi 🐕",
+  "welcome.question": "איפה לשמור את המשימות שלך? אפשר לשנות את זה מתי שרוצים ב⚙ הגדרות.",
+  "welcome.localDetail": "בלי חשבון ובלי הגדרות: מתחילים מיד. המשימות שלך נשארות כאן.",
+  "welcome.notionDetail": "אותה רשימה בכל המחשבים שלך ובטלפון. צריך חשבון Notion.",
+  "storage.title": "איפה לשמור את המשימות",
+  "storage.local": "במחשב הזה",
+  "storage.mac": "ב־Mac הזה",
+  "storage.notion": "ב־Notion",
+  "storage.copyToNotion": "להעתיק את המשימות הפתוחות שלי ({count}) ל־Notion (הן נשארות גם במקומן)",
+  "storage.copyToLocal": "להעתיק את המשימות הפתוחות שלי ({count}) למחשב הזה (הן נשארות גם במקומן)",
+  "storage.copyToMac": "להעתיק את המשימות הפתוחות שלי ({count}) ל־Mac הזה (הן נשארות גם במקומן)",
+  "storage.connect": "חיבור",
+  "storage.switch": "החלפה",
+  "storage.copying": "מעתיק את המשימות…",
+  "storage.switching": "מחליף…",
+  "errors.chooseStorage": "קודם צריך לבחור איפה לשמור את המשימות."
 }

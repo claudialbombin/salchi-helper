@@ -96,6 +96,15 @@ class LocalTaskStore extends TaskStore {
   }
 
   /**
+   * @protected
+   * @param {string} title
+   * @param {string | null} due
+   */
+  async createImported(title, due) {
+    await this.add(title, due);
+  }
+
+  /**
    * @param {import('./task-store').Task} task
    * @param {{ openExternal: (url: string) => void }} helpers
    */

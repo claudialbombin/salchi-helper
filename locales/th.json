@@ -68,5 +68,21 @@
   "dog.pending": "ค้างอยู่: {count}",
   "autostart.comment": "ดัชชุนด์ตัวน้อยผู้ดูแลงานของคุณ",
   "language.choose": "เลือกภาษาของคุณ",
-  "language.continue": "ต่อไป"
+  "language.continue": "ต่อไป",
+  "welcome.title": "สวัสดี! ฉันคือ Salchi 🐕",
+  "welcome.question": "จะให้เก็บงานของคุณไว้ที่ไหน? เปลี่ยนได้ทุกเมื่อใน ⚙ การตั้งค่า",
+  "welcome.localDetail": "ไม่ต้องมีบัญชีหรือตั้งค่า: เริ่มได้เลย งานของคุณอยู่ที่นี่",
+  "welcome.notionDetail": "รายการเดียวกันบนคอมพิวเตอร์ทุกเครื่องและโทรศัพท์ของคุณ ต้องมีบัญชี Notion",
+  "storage.title": "ที่เก็บงานของคุณ",
+  "storage.local": "ในคอมพิวเตอร์เครื่องนี้",
+  "storage.mac": "ใน Mac เครื่องนี้",
+  "storage.notion": "ใน Notion",
+  "storage.copyToNotion": "คัดลอกงานที่ยังไม่เสร็จ ({count}) ไปยัง Notion (ยังอยู่ที่เดิมด้วย)",
+  "storage.copyToLocal": "คัดลอกงานที่ยังไม่เสร็จ ({count}) ไปยังคอมพิวเตอร์เครื่องนี้ (ยังอยู่ที่เดิมด้วย)",
+  "storage.copyToMac": "คัดลอกงานที่ยังไม่เสร็จ ({count}) ไปยัง Mac เครื่องนี้ (ยังอยู่ที่เดิมด้วย)",
+  "storage.connect": "เชื่อมต่อ",
+  "storage.switch": "เปลี่ยน",
+  "storage.copying": "กำลังคัดลอกงาน…",
+  "storage.switching": "กำลังเปลี่ยน…",
+  "errors.chooseStorage": "เลือกที่เก็บงานของคุณก่อน"
 }

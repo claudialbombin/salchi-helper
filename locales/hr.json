@@ -68,5 +68,21 @@
   "dog.pending": "Preostalo: {count}",
   "autostart.comment": "Tvoj mali jazavčar za zadatke",
   "language.choose": "Odaberi jezik",
-  "language.continue": "Nastavi"
+  "language.continue": "Nastavi",
+  "welcome.title": "Bok! Ja sam Salchi 🐕",
+  "welcome.question": "Gdje da spremam tvoje zadatke? To možeš promijeniti bilo kada u ⚙ postavkama.",
+  "welcome.localDetail": "Bez računa i postavljanja: počinješ odmah. Tvoji zadaci ostaju ovdje.",
+  "welcome.notionDetail": "Isti popis na svim tvojim računalima i na mobitelu. Trebaš Notion račun.",
+  "storage.title": "Gdje spremati zadatke",
+  "storage.local": "Na ovom računalu",
+  "storage.mac": "Na ovom Macu",
+  "storage.notion": "U Notionu",
+  "storage.copyToNotion": "Kopiraj moje otvorene zadatke ({count}) u Notion (ostaju i tamo gdje jesu)",
+  "storage.copyToLocal": "Kopiraj moje otvorene zadatke ({count}) na ovo računalo (ostaju i tamo gdje jesu)",
+  "storage.copyToMac": "Kopiraj moje otvorene zadatke ({count}) na ovaj Mac (ostaju i tamo gdje jesu)",
+  "storage.connect": "Poveži",
+  "storage.switch": "Promijeni",
+  "storage.copying": "Kopiranje zadataka…",
+  "storage.switching": "Mijenjanje…",
+  "errors.chooseStorage": "Najprije odaberi gdje spremati zadatke."
 }

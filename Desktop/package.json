@@ -1,7 +1,7 @@
 {
   "name": "salchi-desktop",
   "productName": "Salchi",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "A floating dachshund that keeps your to-do list in sight, for Windows and Linux.",
   "author": {
     "name": "Claudia López Bombín",
@@ -11,14 +11,12 @@
   "license": "UNLICENSED",
   "private": true,
   "main": "src/main/main.js",
-  "edition": "notion",
   "scripts": {
     "start": "electron .",
     "start:local": "electron . --edition=local",
+    "start:notion": "electron . --edition=notion",
     "test": "node test/run-e2e.js",
-    "dist:notion": "electron-builder --config build/config.notion.js --win --linux",
-    "dist:local": "electron-builder --config build/config.local.js --win --linux",
-    "dist": "npm run dist:notion && npm run dist:local"
+    "dist": "electron-builder --config build/config.js --win --linux"
   },
   "devDependencies": {
     "electron": "33.4.11",

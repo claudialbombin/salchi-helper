@@ -68,5 +68,21 @@
   "dog.pending": "Осталось: {count}",
   "autostart.comment": "Ваша маленькая такса для дел",
   "language.choose": "Выберите язык",
-  "language.continue": "Продолжить"
+  "language.continue": "Продолжить",
+  "welcome.title": "Привет! Я Salchi 🐕",
+  "welcome.question": "Где хранить твои задачи? Это можно изменить в любой момент в ⚙ настройках.",
+  "welcome.localDetail": "Без аккаунта и настройки: начинай сразу. Задачи останутся здесь.",
+  "welcome.notionDetail": "Один и тот же список на всех твоих компьютерах и в телефоне. Нужен аккаунт Notion.",
+  "storage.title": "Где хранить задачи",
+  "storage.local": "На этом компьютере",
+  "storage.mac": "На этом Mac",
+  "storage.notion": "В Notion",
+  "storage.copyToNotion": "Скопировать мои открытые задачи ({count}) в Notion (они останутся и там, где были)",
+  "storage.copyToLocal": "Скопировать мои открытые задачи ({count}) на этот компьютер (они останутся и там, где были)",
+  "storage.copyToMac": "Скопировать мои открытые задачи ({count}) на этот Mac (они останутся и там, где были)",
+  "storage.connect": "Подключить",
+  "storage.switch": "Переключить",
+  "storage.copying": "Копирую задачи…",
+  "storage.switching": "Переключаю…",
+  "errors.chooseStorage": "Сначала выбери, где хранить задачи."
 }

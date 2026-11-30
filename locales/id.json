@@ -68,5 +68,21 @@
   "dog.pending": "Tersisa: {count}",
   "autostart.comment": "Anjing dachshund kecilmu untuk daftar tugas",
   "language.choose": "Pilih bahasamu",
-  "language.continue": "Lanjut"
+  "language.continue": "Lanjut",
+  "welcome.title": "Halo! Aku Salchi 🐕",
+  "welcome.question": "Di mana aku simpan tugas-tugasmu? Kamu bisa mengubahnya kapan saja di ⚙ pengaturan.",
+  "welcome.localDetail": "Tanpa akun dan tanpa pengaturan: langsung mulai. Tugasmu tetap di sini.",
+  "welcome.notionDetail": "Daftar yang sama di semua komputer dan ponselmu. Kamu perlu akun Notion.",
+  "storage.title": "Tempat menyimpan tugas",
+  "storage.local": "Di komputer ini",
+  "storage.mac": "Di Mac ini",
+  "storage.notion": "Di Notion",
+  "storage.copyToNotion": "Salin tugas yang belum selesai ({count}) ke Notion (tetap ada juga di tempat semula)",
+  "storage.copyToLocal": "Salin tugas yang belum selesai ({count}) ke komputer ini (tetap ada juga di tempat semula)",
+  "storage.copyToMac": "Salin tugas yang belum selesai ({count}) ke Mac ini (tetap ada juga di tempat semula)",
+  "storage.connect": "Hubungkan",
+  "storage.switch": "Ganti",
+  "storage.copying": "Menyalin tugasmu…",
+  "storage.switching": "Mengganti…",
+  "errors.chooseStorage": "Pilih dulu tempat menyimpan tugasmu."
 }

@@ -6,7 +6,7 @@
 
 <p align="center">
   A one-click installer, no admin rights needed. Salchi sits in a corner of your screen and in the notification area.<br>
-  <a href="With%20Notion/"><b>Install · With Notion</b></a> &nbsp;·&nbsp; <a href="No%20Notion/"><b>Install · No Notion</b></a>
+  <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup.exe"><b>Download Salchi-Setup.exe</b></a> &nbsp;·&nbsp; Guides: <a href="With%20Notion/">in Notion</a> · <a href="No%20Notion/">on this PC</a>
 </p>
 
 <p align="center">
@@ -29,18 +29,21 @@
 | 🔐 | **Encrypted token** | Your Notion token is encrypted with Windows' own data protection (DPAPI). |
 | 🧹 | **Clean uninstall** | Remove it from **Settings → Apps** like any other program. |
 
-## 🐾 Pick your edition
+## 🐾 One app, two ways to keep your tasks
+
+The installer asks for your language first; then, the first time Salchi opens, it asks where to keep your tasks.
+You can change both later in ⚙️ settings, and when you switch, Salchi offers to copy your open tasks across.
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="With%20Notion/"><img src="../assets/with-notion.svg" width="100%" alt="With Notion"></a>
-<h3><a href="With%20Notion/">With Notion →</a></h3>
+<h3><a href="With%20Notion/">In Notion →</a></h3>
 Same list on all your devices, automatic Google Calendar sync.
 </td>
 <td width="50%" valign="top" align="center">
 <a href="No%20Notion/"><img src="../assets/no-notion.svg" width="100%" alt="No Notion"></a>
-<h3><a href="No%20Notion/">No Notion →</a></h3>
+<h3><a href="No%20Notion/">On this PC →</a></h3>
 Tasks stay on this PC. Nothing to set up.
 </td>
 </tr>
@@ -61,7 +64,7 @@ Tasks stay on this PC. Nothing to set up.
 | --- | --- |
 | Program | `%LOCALAPPDATA%\Programs\salchi-desktop` |
 | Settings (encrypted token, position, pin) | `%APPDATA%\Salchi\config.json` |
-| Tasks (No Notion edition) | `%APPDATA%\Salchi\tasks.json` |
+| Tasks (when kept on this PC) | `%APPDATA%\Salchi\tasks.json` |
 
 </details>
 
@@ -75,8 +78,7 @@ The Windows app is built from the shared desktop code in [`Desktop`](../Desktop/
 ```sh
 cd Desktop
 npm install
-npm run dist:notion   # Salchi-Setup-con-Notion.exe
-npm run dist:local    # Salchi-Setup-sin-Notion.exe
+npm run dist   # dist/Salchi-Setup.exe (and the Linux packages)
 ```
 
 Building the Windows installer from macOS or Linux also needs Wine.

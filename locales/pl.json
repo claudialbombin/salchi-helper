@@ -68,5 +68,21 @@
   "dog.pending": "Do zrobienia: {count}",
   "autostart.comment": "Twój mały jamnik od zadań",
   "language.choose": "Wybierz język",
-  "language.continue": "Dalej"
+  "language.continue": "Dalej",
+  "welcome.title": "Cześć! Jestem Salchi 🐕",
+  "welcome.question": "Gdzie mam przechowywać Twoje zadania? Możesz to zmienić w każdej chwili w ⚙ ustawieniach.",
+  "welcome.localDetail": "Bez konta i konfiguracji: zaczynasz od razu. Twoje zadania zostają tutaj.",
+  "welcome.notionDetail": "Ta sama lista na wszystkich Twoich komputerach i w telefonie. Potrzebujesz konta Notion.",
+  "storage.title": "Gdzie przechowywać zadania",
+  "storage.local": "Na tym komputerze",
+  "storage.mac": "Na tym Macu",
+  "storage.notion": "W Notion",
+  "storage.copyToNotion": "Skopiuj moje otwarte zadania ({count}) do Notion (zostaną też tam, gdzie są)",
+  "storage.copyToLocal": "Skopiuj moje otwarte zadania ({count}) na ten komputer (zostaną też tam, gdzie są)",
+  "storage.copyToMac": "Skopiuj moje otwarte zadania ({count}) na tego Maca (zostaną też tam, gdzie są)",
+  "storage.connect": "Połącz",
+  "storage.switch": "Zmień",
+  "storage.copying": "Kopiowanie zadań…",
+  "storage.switching": "Zmienianie…",
+  "errors.chooseStorage": "Najpierw wybierz, gdzie przechowywać zadania."
 }

@@ -143,7 +143,7 @@
   .n-green  { background: var(--note-green); border-color: var(--note-green-edge); }
   .n-pink   { background: var(--note-pink);  border-color: var(--note-pink-edge); }
 
-  /* flip cards (the two editions) */
+  /* flip cards (Notion or this computer) */
   .sn-row { display: flex; gap: 32px; margin: 48px 240px 0; justify-content: center; }
   .sn-card { flex: 1; min-width: 0; perspective: 1200px; }
   .sn-card-inner { position: relative; width: 100%; transition: transform .45s ease; transform-style: preserve-3d; }
@@ -330,17 +330,18 @@
   Give any task a day, and a time if you like. <b>Overdue tasks turn red, today's turn orange</b>, and the list sorts itself.
 </div>
 
-<h2 class="header-2 reveal">Two Editions</h2>
+<h2 class="header-2 reveal">Your Language, Your Way</h2>
 <div class="overview reveal">
-  Every platform comes in two flavours that share all of their code. The only difference is <b>where your tasks live</b>.
-  Click a card to see what each one gives you!
+  The first time Salchi opens, it asks for <b>your language</b> (it speaks 46) and then <b>where to keep your tasks</b>.
+  You can change both whenever you like, and when you switch, Salchi offers to copy your tasks across.
+  Click a card to see what each option gives you!
 </div>
 <div class="sn-row reveal" id="editions">
-  <div class="sn-card is-flipped" role="button" tabindex="0" aria-label="With Notion edition, click to flip">
+  <div class="sn-card is-flipped" role="button" tabindex="0" aria-label="Tasks in Notion, click to flip">
     <div class="sn-card-inner">
       <div class="sn-face sn-front">
         <img src="assets/with-notion.svg" alt="The dachshund carrying a task between a laptop and a phone">
-        <h3>With Notion</h3><p class="hint">your tasks live in a Notion database</p>
+        <h3>In Notion</h3><p class="hint">your tasks live in a Notion database</p>
       </div>
       <div class="sn-face sn-back">
         <ul>
@@ -352,11 +353,11 @@
       </div>
     </div>
   </div>
-  <div class="sn-card is-flipped" role="button" tabindex="0" aria-label="No Notion edition, click to flip">
+  <div class="sn-card is-flipped" role="button" tabindex="0" aria-label="Tasks on this computer, click to flip">
     <div class="sn-card-inner">
       <div class="sn-face sn-front">
         <img src="assets/no-notion.svg" alt="The dachshund filing tasks into a box on this computer">
-        <h3>No Notion</h3><p class="hint">your tasks stay in a small file on your computer</p>
+        <h3>On this computer</h3><p class="hint">your tasks stay in a small file on your computer</p>
       </div>
       <div class="sn-face sn-back">
         <ul>
@@ -370,7 +371,7 @@
   </div>
 </div>
 <div class="overview reveal">
-  Using Salchi on two computers? Install <b>With Notion</b> on both and connect them to the same Notion page: they will share one list.
+  Using Salchi on two computers? Choose <b>Notion</b> on both and connect them to the same Notion page: they will share one list.
 </div>
 
 <h2 class="header-2 reveal">In Your Calendar Too</h2>
@@ -388,8 +389,7 @@
   <div class="overview">
     🍎 <b>Mac</b> (macOS 13+)
     <div class="dl">
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip">With Notion</a>
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-sin-Notion-mac.zip">No Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip">Download Salchi-mac.zip</a>
     </div>
     <span class="small">Drag it to Applications. If macOS blocks it: System Settings → Privacy &amp; Security → Open Anyway.
       <a href="Mac/">Full guide</a></span>
@@ -400,10 +400,9 @@
   <div class="overview">
     🪟 <b>Windows</b> (10 and 11)
     <div class="dl">
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup-con-Notion.exe">With Notion</a>
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup-sin-Notion.exe">No Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup.exe">Download Salchi-Setup.exe</a>
     </div>
-    <span class="small">If SmartScreen appears: More info → Run anyway. Salchi starts with Windows from then on.
+    <span class="small">If SmartScreen appears: More info → Run anyway. The installer asks for your language first.
       <a href="Windows/">Full guide</a></span>
   </div>
   <img class="art" src="assets/windows.svg" alt="Salchi floating over Windows">
@@ -412,10 +411,8 @@
   <div class="overview">
     🐧 <b>Linux</b> (x64)
     <div class="dl">
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi-con-Notion_amd64.deb">.deb · With Notion</a>
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi-sin-Notion_amd64.deb">.deb · No Notion</a>
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-con-Notion.AppImage">AppImage · With Notion</a>
-      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-sin-Notion.AppImage">AppImage · No Notion</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi_amd64.deb">Download .deb</a>
+      <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi.AppImage">Download AppImage</a>
     </div>
     <span class="small">Ubuntu, Debian, Mint: use the .deb. Any other distro: make the AppImage executable and double-click it.
       <a href="Linux/">Full guide</a></span>
@@ -439,7 +436,7 @@
 <h2 class="header-2 reveal">Design Choices</h2>
 <div class="overview reveal">
   <ul>
-    <li>• <b>One code base per platform, two editions each.</b> The edition is chosen when the app is packaged; the rest of the app talks to a single "task store" with a Notion and a local-file version.</li>
+    <li>• <b>One app per platform.</b> Language first, then where the tasks live; the rest of the app talks to a single "task store" with a Notion and a local-file version.</li>
     <li>• <b>Optimistic updates.</b> Adding, ticking or dating a task updates the screen instantly, and rolls back if saving fails.</li>
     <li>• <b>Hover that never gets stuck.</b> The window grows and shrinks under the cursor, so the apps watch the cursor themselves instead of trusting enter/leave events alone.</li>
     <li>• <b>Tested end to end.</b> The desktop app has automated tests that drive the real interface against a fake Notion.</li>

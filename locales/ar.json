@@ -68,5 +68,21 @@
   "dog.pending": "المتبقي: {count}",
   "autostart.comment": "كلبك الدشهند الصغير للمهام",
   "language.choose": "اختر لغتك",
-  "language.continue": "متابعة"
+  "language.continue": "متابعة",
+  "welcome.title": "مرحبًا! أنا Salchi 🐕",
+  "welcome.question": "أين أحفظ مهامك؟ يمكنك تغيير ذلك في أي وقت من ⚙ الإعدادات.",
+  "welcome.localDetail": "بلا حساب ولا إعداد: ابدأ فورًا. تبقى مهامك هنا.",
+  "welcome.notionDetail": "القائمة نفسها على كل حواسيبك وعلى هاتفك. تحتاج إلى حساب Notion.",
+  "storage.title": "أين تُحفظ مهامك",
+  "storage.local": "على هذا الحاسوب",
+  "storage.mac": "على هذا الـ Mac",
+  "storage.notion": "في Notion",
+  "storage.copyToNotion": "انسخ مهامي المفتوحة ({count}) إلى Notion (تبقى أيضًا في مكانها)",
+  "storage.copyToLocal": "انسخ مهامي المفتوحة ({count}) إلى هذا الحاسوب (تبقى أيضًا في مكانها)",
+  "storage.copyToMac": "انسخ مهامي المفتوحة ({count}) إلى هذا الـ Mac (تبقى أيضًا في مكانها)",
+  "storage.connect": "اتصال",
+  "storage.switch": "تبديل",
+  "storage.copying": "جارٍ نسخ مهامك…",
+  "storage.switching": "جارٍ التبديل…",
+  "errors.chooseStorage": "اختر أولًا أين تُحفظ مهامك."
 }

@@ -24,6 +24,8 @@ struct CardView: View {
                 LanguageChooser()
             } else if ui.showSettings {
                 ScrollView { SettingsView(store: store, ui: ui).padding(14) }
+            } else if ui.welcome {
+                ScrollView { WelcomeView(store: store, ui: ui).padding(14) }
             } else if let target = panel {
                 DatePanel(title: panelTitle(target), initial: initialDue(target)) { result in
                     apply(result, to: target)
@@ -101,6 +103,7 @@ struct CardView: View {
                 ForEach(store.items) { item in
                     TodoRow(
                         item: item,
+                        edition: store.edition,
                         done: store.completing.contains(item.id),
                         onComplete: { store.complete(item) },
                         onPickDate: { panel = .item(item) },

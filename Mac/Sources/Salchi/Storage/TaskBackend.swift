@@ -2,7 +2,7 @@ import Foundation
 
 /// Where tasks are stored.
 ///
-/// `TodoStore` only talks to this protocol, so the interface is identical in both editions:
+/// `TodoStore` only talks to this protocol, so the interface is identical either way:
 /// `NotionBackend` for the Notion edition and `LocalBackend` for the local one.
 protocol TaskBackend {
     /// Identifies the current storage target. When it changes (e.g. another Notion list is
@@ -33,6 +33,23 @@ protocol TaskBackend {
 
     /// Deletes a task permanently.
     func delete(_ id: String) async throws
+}
+
+/// Stand-in used before the user has chosen where to keep the tasks: always empty. While it
+/// is in use the card shows the welcome screen instead of the list.
+struct UnsetBackend: TaskBackend {
+    var storageKey: String { "unset" }
+    var refreshInterval: TimeInterval? { nil }
+    var supportsDelete: Bool { false }
+
+    func prepare() async throws {}
+    func fetchOpen() async throws -> [TodoItem] { [] }
+    func create(_ title: String, due: DueDate?) async throws -> String {
+        throw TaskBackendError.api(tr("errors.chooseStorage"))
+    }
+    func setDue(_ id: String, _ due: DueDate?) async throws {}
+    func markDone(_ id: String) async throws {}
+    func delete(_ id: String) async throws {}
 }
 
 /// Errors shown to the user, translated into the current language.

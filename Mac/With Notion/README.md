@@ -6,42 +6,43 @@
 
 <p align="center">
   Your tasks live in a <b>Notion database</b>, so the same list follows you to every computer and to the Notion app on your phone.<br>
-  <sub>Looking for the other edition? → <a href="../No%20Notion/">No Notion</a></sub>
+  <sub>Prefer keeping them on this computer? You can switch any time in ⚙️ settings → <a href="../No%20Notion/">No Notion</a></sub>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-13%2B-f7e2a0?style=flat-square&labelColor=3b2a1f" alt="Mac">
-  <img src="https://img.shields.io/badge/edition-With%20Notion-a36130?style=flat-square&labelColor=3b2a1f" alt="With Notion edition">
+  <img src="https://img.shields.io/badge/tasks-in%20Notion-a36130?style=flat-square&labelColor=3b2a1f" alt="Tasks in Notion">
   <img src="https://img.shields.io/badge/setup-%E2%89%88%205%20min-f7e2a0?style=flat-square&labelColor=3b2a1f" alt="Setup time">
 </p>
 
 ---
 
-### 📁 In this folder
-
-- `Salchi-mac.zip`: the app, ready to share (created by `../build_app.sh`)
-- `README.md`: this guide
-
 ## 📥 Install
 
-**Option A: you have the source code (this repository)**
+**Option A: download it**
+
+1. Download **[`Salchi-mac.zip`](https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip)**, double-click it and drag **Salchi** to **Applications**.
+2. Open it. macOS blocks apps from unidentified developers the first time: go to
+   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+**Option B: build it from the source code (this repository)**
 
 1. Open **Terminal** in the `Mac` folder and run:
    ```sh
    ./build_app.sh
    ```
    The first time, macOS may ask to install the developer tools: accept, then run the command again.
-2. `Salchi.app` is created in the `Mac` folder, and a shareable copy is saved here as `Salchi-mac.zip`.
+2. `Salchi.app` is created in the `Mac` folder, with a shareable copy next to it as `Salchi-mac.zip`.
 3. Drag `Salchi.app` to **Applications** and open it.
 
-**Option B: someone sent you the zip**
-
-1. Double-click `Salchi-mac.zip` and drag **Salchi** to **Applications**.
-2. Open it. macOS blocks apps from unidentified developers the first time: go to
-   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+The first time it opens, Salchi asks for your language and then where to keep your tasks: choose **☁️ In Notion** and connect it as shown below.
 
 > [!NOTE]
 > Salchi appears in the bottom-right corner, and a `🐕` item shows up in the menu bar. Turn on **Open at login** in ⚙️ settings if you want it every day.
+
+> [!TIP]
+> **Coming from version 1.x?** Install the new app over the old one: Salchi recognises your saved tasks or your
+> Notion connection and skips the question. If you had *Salchi sin Notion* in **Applications**, you can delete it.
 
 ## 🔑 Connect Notion (once, ≈ 3 min)
 
@@ -53,8 +54,8 @@
      **Hecho**. Salchi adds the date columns by itself.
 3. On that database: **••• → Connections →** add your *Salchi* integration.
 4. Copy the database link (**••• → Copy link**).
-5. Salchi opens its ⚙️ settings on first launch. Paste the **token** and, in
-   **Database ID or link**, the link. Press **Save**.
+5. After you choose **In Notion**, Salchi shows its ⚙️ settings. Paste the **token** and, in
+   **Database ID or link**, the link. Press **Connect**.
 
 > [!TIP]
 > The token is stored in your Mac's Keychain. You never have to paste it again, even after updating.
@@ -108,11 +109,17 @@ It runs on Google's servers, so it keeps working while your computer is off.
 
 <br clear="right">
 
+## 🔀 Switching between Notion and this Mac
+
+Open ⚙️ settings and pick the other option under **Where to keep your tasks**. Salchi offers to **copy your open
+tasks** across: they are copied, not moved, so they also stay where they were, and tasks the other side already has
+are not copied twice. Nothing changes if Notion cannot be reached.
+
 ## 🔄 Update & uninstall
 
 | | How |
 | --- | --- |
-| **Update** | Run `./build_app.sh` again: it replaces the copy in **Applications** and relaunches it. |
+| **Update** | Download the new zip, or run `./build_app.sh` again: it replaces the copy in **Applications** and relaunches it. |
 | **Uninstall** | Quit Salchi from the menu-bar item and drag the app from **Applications** to the Bin. |
 | **Your data** | `UserDefaults` and the Keychain |
 

@@ -68,5 +68,21 @@
   "dog.pending": "Pendentes: {count}",
   "autostart.comment": "O teu can salchicha das notiñas",
   "language.choose": "Escolle o teu idioma",
-  "language.continue": "Continuar"
+  "language.continue": "Continuar",
+  "welcome.title": "Ola! Son Salchi 🐕",
+  "welcome.question": "Onde gardo as túas tarefas? Podes cambialo cando queiras en ⚙ axustes.",
+  "welcome.localDetail": "Sen contas nin configuración: comezas xa. As túas tarefas quedan aquí.",
+  "welcome.notionDetail": "A mesma lista en todos os teus ordenadores e no móbil. Necesitas unha conta de Notion.",
+  "storage.title": "Onde gardar as túas tarefas",
+  "storage.local": "Neste ordenador",
+  "storage.mac": "Neste Mac",
+  "storage.notion": "En Notion",
+  "storage.copyToNotion": "Copiar as miñas tarefas pendentes ({count}) a Notion (tamén quedan onde están)",
+  "storage.copyToLocal": "Copiar as miñas tarefas pendentes ({count}) a este ordenador (tamén quedan onde están)",
+  "storage.copyToMac": "Copiar as miñas tarefas pendentes ({count}) a este Mac (tamén quedan onde están)",
+  "storage.connect": "Conectar",
+  "storage.switch": "Cambiar",
+  "storage.copying": "Copiando as túas tarefas…",
+  "storage.switching": "Cambiando…",
+  "errors.chooseStorage": "Escolle primeiro onde gardar as túas tarefas."
 }

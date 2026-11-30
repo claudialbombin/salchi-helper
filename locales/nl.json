@@ -68,5 +68,21 @@
   "dog.pending": "Te doen: {count}",
   "autostart.comment": "Je kleine teckel voor to-do’s",
   "language.choose": "Kies je taal",
-  "language.continue": "Doorgaan"
+  "language.continue": "Doorgaan",
+  "welcome.title": "Hoi! Ik ben Salchi 🐕",
+  "welcome.question": "Waar bewaar ik je taken? Je kunt dit altijd wijzigen in ⚙ instellingen.",
+  "welcome.localDetail": "Geen account of instellingen nodig: je begint meteen. Je taken blijven hier.",
+  "welcome.notionDetail": "Dezelfde lijst op al je computers en op je telefoon. Je hebt een Notion-account nodig.",
+  "storage.title": "Waar je taken bewaard worden",
+  "storage.local": "Op deze computer",
+  "storage.mac": "Op deze Mac",
+  "storage.notion": "In Notion",
+  "storage.copyToNotion": "Mijn open taken ({count}) naar Notion kopiëren (ze blijven ook waar ze zijn)",
+  "storage.copyToLocal": "Mijn open taken ({count}) naar deze computer kopiëren (ze blijven ook waar ze zijn)",
+  "storage.copyToMac": "Mijn open taken ({count}) naar deze Mac kopiëren (ze blijven ook waar ze zijn)",
+  "storage.connect": "Verbinden",
+  "storage.switch": "Wisselen",
+  "storage.copying": "Je taken worden gekopieerd…",
+  "storage.switching": "Bezig met wisselen…",
+  "errors.chooseStorage": "Kies eerst waar je je taken wilt bewaren."
 }

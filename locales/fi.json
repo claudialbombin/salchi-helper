@@ -68,5 +68,21 @@
   "dog.pending": "Tekemättä: {count}",
   "autostart.comment": "Pieni mäyräkoirasi tehtäville",
   "language.choose": "Valitse kieli",
-  "language.continue": "Jatka"
+  "language.continue": "Jatka",
+  "welcome.title": "Hei! Olen Salchi 🐕",
+  "welcome.question": "Mihin tallennan tehtäväsi? Voit muuttaa tätä milloin tahansa kohdassa ⚙ asetukset.",
+  "welcome.localDetail": "Ei tiliä eikä asetuksia: pääset alkuun heti. Tehtäväsi pysyvät täällä.",
+  "welcome.notionDetail": "Sama lista kaikilla tietokoneillasi ja puhelimessa. Tarvitset Notion-tilin.",
+  "storage.title": "Mihin tehtävät tallennetaan",
+  "storage.local": "Tälle tietokoneelle",
+  "storage.mac": "Tälle Macille",
+  "storage.notion": "Notioniin",
+  "storage.copyToNotion": "Kopioi avoimet tehtäväni ({count}) Notioniin (ne jäävät myös nykyiseen paikkaansa)",
+  "storage.copyToLocal": "Kopioi avoimet tehtäväni ({count}) tälle tietokoneelle (ne jäävät myös nykyiseen paikkaansa)",
+  "storage.copyToMac": "Kopioi avoimet tehtäväni ({count}) tälle Macille (ne jäävät myös nykyiseen paikkaansa)",
+  "storage.connect": "Yhdistä",
+  "storage.switch": "Vaihda",
+  "storage.copying": "Kopioidaan tehtäviä…",
+  "storage.switching": "Vaihdetaan…",
+  "errors.chooseStorage": "Valitse ensin, mihin tehtävät tallennetaan."
 }

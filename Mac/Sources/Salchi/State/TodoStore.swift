@@ -15,19 +15,74 @@ final class TodoStore: ObservableObject {
     /// Last error, shown at the top of the list and as a red badge on the dog.
     @Published var error: String?
     @Published var loading = false
+    /// Where tasks live, or `nil` until the user chooses.
+    @Published private(set) var edition: Edition?
 
-    private let backend: any TaskBackend
+    private var backend: any TaskBackend
     private var pollTask: Task<Void, Never>?
     private var lastLoad = Date.distantPast
     /// Storage key for which `prepare()` has already run during this session.
     private var preparedKey: String?
+    /// Bumped on every switch, so a load still running for the old place is ignored.
+    private var generation = 0
 
     /// How long a ticked task stays visible before leaving the list.
     private static let completeAnimation: UInt64 = 450_000_000
 
-    /// - Parameter backend: Where tasks are read from and written to.
-    init(backend: any TaskBackend) {
-        self.backend = backend
+    /// - Parameter edition: Where tasks live, or `nil` if the user has not chosen yet.
+    init(edition: Edition?) {
+        self.edition = edition
+        self.backend = Self.makeBackend(edition)
+    }
+
+    /// Storage for an edition.
+    private static func makeBackend(_ edition: Edition?) -> any TaskBackend {
+        switch edition {
+        case .notion: return NotionBackend()
+        case .local: return LocalBackend()
+        case nil: return UnsetBackend()
+        }
+    }
+
+    /// Chooses (first run) or switches where tasks live, optionally copying the open tasks
+    /// across. Nothing changes unless the new place works and the copy succeeds. Tasks are
+    /// copied, never moved, and the ones the new place already has (same title and date) are
+    /// skipped, so copying twice never creates duplicates.
+    ///
+    /// - Returns: How many tasks were copied.
+    @discardableResult
+    func switchTo(_ target: Edition, copyingTasks copy: Bool) async throws -> Int {
+        let next = Self.makeBackend(target)
+        try await next.prepare()
+        var copied = 0
+        if copy, let current = edition, current != target {
+            let source = try await backend.fetchOpen()
+            var present = Set(try await next.fetchOpen().map(Self.copyKey))
+            for item in source where !present.contains(Self.copyKey(item)) {
+                _ = try await next.create(item.title, due: item.due)
+                present.insert(Self.copyKey(item))
+                copied += 1
+            }
+        }
+
+        pollTask?.cancel()
+        generation += 1
+        loading = false
+        backend = next
+        edition = target
+        Edition.saved = target
+        preparedKey = nil
+        items = []
+        completing = []
+        error = nil
+        start()
+        return copied
+    }
+
+    /// Identifies a task by title and due date, to avoid copying it twice.
+    private static func copyKey(_ item: TodoItem) -> String {
+        let due = item.due.map { "\($0.date.timeIntervalSince1970)|\($0.hasTime)" } ?? "-"
+        return "\(item.title)\u{0}\(due)"
     }
 
     /// Whether the current edition lets the user delete tasks.
@@ -61,14 +116,18 @@ final class TodoStore: ObservableObject {
     func load() async {
         guard !loading else { return }
         loading = true
-        defer { loading = false }
+        let backend = self.backend
+        let generation = self.generation
+        defer { if generation == self.generation { loading = false } }
 
         do {
             if preparedKey != backend.storageKey {
                 try await backend.prepare()
+                guard generation == self.generation else { return }
                 preparedKey = backend.storageKey
             }
             let fetched = try await backend.fetchOpen()
+            guard generation == self.generation else { return }
             let pending = items.filter(\.isPending)
             withAnimation(.easeInOut(duration: 0.2)) {
                 items = Self.sorted(fetched.filter { !completing.contains($0.id) } + pending)
@@ -76,6 +135,7 @@ final class TodoStore: ObservableObject {
             error = nil
             lastLoad = Date()
         } catch {
+            guard generation == self.generation else { return }
             self.error = error.localizedDescription
         }
     }

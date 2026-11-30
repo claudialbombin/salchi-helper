@@ -6,7 +6,7 @@
 
 <p align="center">
   A <code>.deb</code> for Ubuntu, Debian and Mint, and an AppImage for every other distribution.<br>
-  <a href="With%20Notion/"><b>Install · With Notion</b></a> &nbsp;·&nbsp; <a href="No%20Notion/"><b>Install · No Notion</b></a>
+  Download: <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi_amd64.deb"><b>.deb</b></a> · <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi.AppImage"><b>AppImage</b></a> &nbsp;·&nbsp; Guides: <a href="With%20Notion/">in Notion</a> · <a href="No%20Notion/">on this computer</a>
 </p>
 
 <p align="center">
@@ -29,18 +29,21 @@
 | 🔐 | **Encrypted token** | When a keyring is available (GNOME Keyring, KWallet), your Notion token is encrypted with it. |
 | 🗑️ | **Clean removal** | `sudo apt remove salchi` also removes the AppArmor profile. For the AppImage, just delete the file. |
 
-## 🐾 Pick your edition
+## 🐾 One app, two ways to keep your tasks
+
+The first time Salchi opens, it asks for your language and then where to keep your tasks. You can change both later
+in ⚙️ settings, and when you switch, Salchi offers to copy your open tasks across.
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="With%20Notion/"><img src="../assets/with-notion.svg" width="100%" alt="With Notion"></a>
-<h3><a href="With%20Notion/">With Notion →</a></h3>
+<h3><a href="With%20Notion/">In Notion →</a></h3>
 Same list on all your devices, automatic Google Calendar sync.
 </td>
 <td width="50%" valign="top" align="center">
 <a href="No%20Notion/"><img src="../assets/no-notion.svg" width="100%" alt="No Notion"></a>
-<h3><a href="No%20Notion/">No Notion →</a></h3>
+<h3><a href="No%20Notion/">On this computer →</a></h3>
 Tasks stay on this computer. Nothing to set up.
 </td>
 </tr>
@@ -70,7 +73,7 @@ Tasks stay on this computer. Nothing to set up.
 | --- | --- |
 | Program (`.deb`) | `/opt/Salchi`, launcher in `/usr/bin/salchi` |
 | Settings (token, position, pin) | `~/.config/Salchi/config.json` |
-| Tasks (No Notion edition) | `~/.config/Salchi/tasks.json` |
+| Tasks (when kept on this computer) | `~/.config/Salchi/tasks.json` |
 | Start at login | `~/.config/autostart/salchi.desktop` |
 
 </details>
@@ -85,8 +88,7 @@ The Linux app is built from the shared desktop code in [`Desktop`](../Desktop/):
 ```sh
 cd Desktop
 npm install
-npm run dist:notion   # Salchi-con-Notion.AppImage + salchi-con-Notion_amd64.deb
-npm run dist:local    # Salchi-sin-Notion.AppImage + salchi-sin-Notion_amd64.deb
+npm run dist   # dist/Salchi.AppImage + dist/salchi_amd64.deb (and the Windows installer)
 ```
 
 </details>

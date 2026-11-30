@@ -68,5 +68,21 @@
   "dog.pending": "باقی‌مانده: {count}",
   "autostart.comment": "سگ داکسهوند کوچک کارهای شما",
   "language.choose": "زبان خود را انتخاب کنید",
-  "language.continue": "ادامه"
+  "language.continue": "ادامه",
+  "welcome.title": "سلام! من Salchi هستم 🐕",
+  "welcome.question": "کارهایت را کجا نگه دارم؟ هر وقت خواستی می‌توانی این را در ⚙ تنظیمات عوض کنی.",
+  "welcome.localDetail": "بدون حساب و بدون تنظیمات: همین حالا شروع کن. کارهایت همین‌جا می‌مانند.",
+  "welcome.notionDetail": "یک فهرست یکسان روی همهٔ رایانه‌ها و گوشی‌ات. به حساب Notion نیاز داری.",
+  "storage.title": "کارها کجا نگه داشته شوند",
+  "storage.local": "روی این رایانه",
+  "storage.mac": "روی این Mac",
+  "storage.notion": "در Notion",
+  "storage.copyToNotion": "کارهای باز من ({count}) را در Notion کپی کن (سر جای خودشان هم می‌مانند)",
+  "storage.copyToLocal": "کارهای باز من ({count}) را روی این رایانه کپی کن (سر جای خودشان هم می‌مانند)",
+  "storage.copyToMac": "کارهای باز من ({count}) را روی این Mac کپی کن (سر جای خودشان هم می‌مانند)",
+  "storage.connect": "اتصال",
+  "storage.switch": "تغییر",
+  "storage.copying": "در حال کپی کارها…",
+  "storage.switching": "در حال تغییر…",
+  "errors.chooseStorage": "اول انتخاب کن کارهایت کجا نگه داشته شوند."
 }

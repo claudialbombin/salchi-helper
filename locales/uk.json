@@ -68,5 +68,21 @@
   "dog.pending": "Лишилося: {count}",
   "autostart.comment": "Ваша маленька такса для справ",
   "language.choose": "Виберіть мову",
-  "language.continue": "Продовжити"
+  "language.continue": "Продовжити",
+  "welcome.title": "Привіт! Я Salchi 🐕",
+  "welcome.question": "Де зберігати твої завдання? Це можна змінити будь-коли в ⚙ налаштуваннях.",
+  "welcome.localDetail": "Без облікового запису й налаштувань: починай одразу. Завдання залишаться тут.",
+  "welcome.notionDetail": "Той самий список на всіх твоїх комп'ютерах і в телефоні. Потрібен обліковий запис Notion.",
+  "storage.title": "Де зберігати завдання",
+  "storage.local": "На цьому комп'ютері",
+  "storage.mac": "На цьому Mac",
+  "storage.notion": "У Notion",
+  "storage.copyToNotion": "Скопіювати мої відкриті завдання ({count}) у Notion (вони залишаться й там, де були)",
+  "storage.copyToLocal": "Скопіювати мої відкриті завдання ({count}) на цей комп'ютер (вони залишаться й там, де були)",
+  "storage.copyToMac": "Скопіювати мої відкриті завдання ({count}) на цей Mac (вони залишаться й там, де були)",
+  "storage.connect": "Підключити",
+  "storage.switch": "Перемкнути",
+  "storage.copying": "Копіюю завдання…",
+  "storage.switching": "Перемикаю…",
+  "errors.chooseStorage": "Спершу вибери, де зберігати завдання."
 }

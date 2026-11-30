@@ -7,7 +7,7 @@
 'use strict';
 
 const { EventEmitter } = require('events');
-const { sortByDue } = require('../due-dates');
+const { sortByDue, dueTimestamp } = require('../due-dates');
 
 /**
  * @typedef {object} Task
@@ -98,6 +98,29 @@ class TaskStore extends EventEmitter {
   }
 
   /**
+   * Copies tasks from another store into this one (used when switching between Notion and
+   * this computer). Tasks already here with the same title and due date are skipped, so
+   * copying twice never creates duplicates. Stops at the first task that cannot be saved;
+   * the ones copied so far stay, and trying again only copies the rest.
+   *
+   * @param {Task[]} tasks
+   * @returns {Promise<number>} How many tasks were added.
+   */
+  async importTasks(tasks) {
+    const key = (task) => `${task.title}\u0000${dueTimestamp(task.due)}`;
+    const present = new Set(this.tasks.map(key));
+    let added = 0;
+    for (const task of tasks) {
+      if (present.has(key(task))) continue;
+      await this.createImported(task.title, task.due || null);
+      present.add(key(task));
+      added++;
+    }
+    if (added) await this.load();
+    return added;
+  }
+
+  /**
    * Re-sorts the list in place after a change that may affect the order.
    *
    * @protected
@@ -130,6 +153,17 @@ class TaskStore extends EventEmitter {
    * @param {Task} task
    */
   async persistCompletion(task) { throw new Error('not implemented'); }
+
+  /**
+   * Saves one copied task, throwing if it cannot be saved (unlike `add`, which reports
+   * errors in the list).
+   *
+   * @abstract
+   * @protected
+   * @param {string} title
+   * @param {string | null} due
+   */
+  async createImported(title, due) { throw new Error('not implemented'); }
 
   /**
    * Extra entries for the right-click menu of a task, specific to each edition.

@@ -6,7 +6,7 @@ import SwiftUI
 /// positioning of the panel.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
-    let store = TodoStore(backend: AppDelegate.makeBackend())
+    let store = TodoStore(edition: Edition.resolve())
     let ui = UIState()
     let mover = WindowMover()
 
@@ -42,9 +42,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.orderFrontRegardless()
         store.start()
 
-        if !L10n.shared.hasChosen {
-            ui.expanded = true // first start: the card opens on the language chooser
-        } else if Edition.current == .notion && Keychain.load() == nil {
+        // First start: the language comes first, then where to keep the tasks.
+        ui.welcome = store.edition == nil
+        if !L10n.shared.hasChosen || ui.welcome {
+            ui.expanded = true // the card opens on the language chooser or the welcome screen
+        } else if needsNotionSetup {
             openSettings()
         } else if ui.pinned {
             ui.expanded = true
@@ -62,12 +64,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     // MARK: - Setup
 
-    /// Storage for the edition this app was built as.
-    nonisolated private static func makeBackend() -> any TaskBackend {
-        switch Edition.current {
-        case .notion: return NotionBackend()
-        case .local: return LocalBackend()
-        }
+    /// Tasks are meant to live in Notion but it is not connected yet.
+    private var needsNotionSetup: Bool {
+        store.edition == .notion && Keychain.load() == nil
     }
 
     /// Creates the transparent floating panel that hosts the SwiftUI views.
@@ -129,13 +128,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .sink { [weak self] _ in DispatchQueue.main.async { self?.buildMenu() } }
             .store(in: &subscriptions)
 
+        ui.$welcome.dropFirst()
+            .sink { [weak self] welcome in
+                if !welcome { DispatchQueue.main.async { self?.maybeCollapse() } }
+            }
+            .store(in: &subscriptions)
+
+        // The menu offers Notion actions only while tasks live in Notion.
+        store.$edition.dropFirst()
+            .sink { [weak self] _ in DispatchQueue.main.async { self?.buildMenu() } }
+            .store(in: &subscriptions)
+
         // Once the first-run language is chosen, carry on with the usual start-up.
         L10n.shared.$hasChosen.removeDuplicates().dropFirst()
             .filter { $0 }
             .sink { [weak self] _ in
                 DispatchQueue.main.async {
                     guard let self else { return }
-                    if Edition.current == .notion && Keychain.load() == nil {
+                    if self.ui.welcome {
+                        return // stays open on the welcome screen
+                    } else if self.needsNotionSetup {
                         self.openSettings()
                     } else {
                         self.maybeCollapse()
@@ -158,7 +170,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(menuItem(tr("tray.toggle"), #selector(toggleVisible), key: "t"))
         menu.addItem(menuItem(tr("header.reload"), #selector(reload), key: "r"))
         menu.addItem(menuItem(tr("tray.settings"), #selector(openSettings), key: ","))
-        if Edition.current == .notion {
+        if store.edition == .notion {
             menu.addItem(menuItem(tr("tray.openList"), #selector(openNotion), key: ""))
         }
         menu.addItem(.separator())
@@ -207,7 +219,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// Collapses the card unless something is keeping it open.
     private func maybeCollapse() {
-        guard !hovering, !ui.pinned, !ui.editing, !ui.showSettings, !mover.dragging, L10n.shared.hasChosen else { return }
+        guard !hovering, !ui.pinned, !ui.editing, !ui.showSettings, !ui.welcome, !mover.dragging,
+              L10n.shared.hasChosen else { return }
         if ui.expanded { ui.expanded = false }
     }
 

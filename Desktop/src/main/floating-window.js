@@ -52,6 +52,8 @@ class FloatingWindow extends EventEmitter {
       editing: false,
       /** The first-run language chooser is showing; it keeps the list open until answered. */
       chooseLanguage: false,
+      /** The user has not chosen where to keep the tasks yet: stay open on the welcome screen. */
+      welcome: false,
     };
 
     /** @private */ this.hovering = false;
@@ -117,7 +119,9 @@ class FloatingWindow extends EventEmitter {
       setTimeout(() => this.maybeCollapse(), 0);
     });
 
-    setInterval(() => this.pollHover(), HOVER_POLL_MS);
+    const hoverTimer = setInterval(() => this.pollHover(), HOVER_POLL_MS);
+    // While quitting, the window is destroyed before the app exits: stop polling it.
+    this.window.on('closed', () => clearInterval(hoverTimer));
   }
 
   /**
@@ -198,7 +202,7 @@ class FloatingWindow extends EventEmitter {
    * @param {boolean} expanded
    */
   setExpanded(expanded) {
-    if (this.ui.expanded === expanded || !this.window) return;
+    if (this.ui.expanded === expanded || !this.window || this.window.isDestroyed()) return;
     const bounds = this.window.getBounds();
 
     if (expanded) {
@@ -220,8 +224,8 @@ class FloatingWindow extends EventEmitter {
    * Collapses the list unless something is keeping it open.
    */
   maybeCollapse() {
-    const { pinned, editing, settings, chooseLanguage } = this.ui;
-    if (this.hovering || pinned || editing || settings || chooseLanguage || this.drag || this.menuOpen) return;
+    const { pinned, editing, settings, chooseLanguage, welcome } = this.ui;
+    if (this.hovering || pinned || editing || settings || chooseLanguage || welcome || this.drag || this.menuOpen) return;
     this.setExpanded(false);
   }
 
@@ -250,7 +254,7 @@ class FloatingWindow extends EventEmitter {
    * @private
    */
   pollHover() {
-    if (IS_LINUX || !this.window || !this.window.isVisible() || this.drag) return;
+    if (IS_LINUX || !this.window || this.window.isDestroyed() || !this.window.isVisible() || this.drag) return;
     const cursor = screen.getCursorScreenPoint();
     const b = this.window.getBounds();
     const inside = cursor.x >= b.x && cursor.x < b.x + b.width && cursor.y >= b.y && cursor.y < b.y + b.height;

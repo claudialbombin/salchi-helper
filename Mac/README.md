@@ -6,7 +6,7 @@
 
 <p align="center">
   A native macOS app, written in Swift. Light, quick and at home next to your other Mac apps.<br>
-  <a href="With%20Notion/"><b>Install · With Notion</b></a> &nbsp;·&nbsp; <a href="No%20Notion/"><b>Install · No Notion</b></a>
+  <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip"><b>Download Salchi-mac.zip</b></a> &nbsp;·&nbsp; Guides: <a href="With%20Notion/">in Notion</a> · <a href="No%20Notion/">on this Mac</a>
 </p>
 
 <p align="center">
@@ -30,26 +30,29 @@
 | 🚀 | **Open at login** | One switch in ⚙️ settings, using macOS's own login-items system. |
 | 📅 | **Native date picker** | Choose a day on a mini calendar, and a time if you want one. |
 
-## 🐾 Pick your edition
+## 🐾 One app, two ways to keep your tasks
+
+The first time Salchi opens, it asks for your language and then where to keep your tasks. You can change both later
+in ⚙️ settings, and when you switch, Salchi offers to copy your open tasks across.
 
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
 <a href="With%20Notion/"><img src="../assets/with-notion.svg" width="100%" alt="With Notion"></a>
-<h3><a href="With%20Notion/">With Notion →</a></h3>
+<h3><a href="With%20Notion/">In Notion →</a></h3>
 Same list on all your devices, automatic Google Calendar sync.
 </td>
 <td width="50%" valign="top" align="center">
 <a href="No%20Notion/"><img src="../assets/no-notion.svg" width="100%" alt="No Notion"></a>
-<h3><a href="No%20Notion/">No Notion →</a></h3>
+<h3><a href="No%20Notion/">On this Mac →</a></h3>
 Tasks stay on this Mac. Nothing to set up.
 </td>
 </tr>
 </table>
 
 > [!TIP]
-> Both editions can be installed side by side: they are separate apps (*Salchi* and *Salchi sin Notion*) with
-> separate settings.
+> Versions 1.x came as two separate apps. If you still have *Salchi sin Notion* in **Applications**, install the new
+> *Salchi*: it finds your tasks by itself, and the old app can be deleted.
 
 ---
 
@@ -62,8 +65,7 @@ You only need Apple's command-line developer tools:
 
 ```sh
 xcode-select --install   # once
-./build_app.sh           # With Notion  → Salchi.app
-./build_app.sh --local   # No Notion    → Salchi sin Notion.app
+./build_app.sh           # → Salchi.app and Salchi-mac.zip
 ```
 
 The script:
@@ -71,7 +73,7 @@ The script:
 1. compiles the Swift package in release mode (and cleans the build cache if the folder was moved),
 2. wraps the binary into an `.app` bundle with its icon and `Info.plist`,
 3. signs it ad hoc, so it runs on this Mac,
-4. saves a shareable `.zip` in `With Notion/` or `No Notion/`,
+4. saves a shareable `Salchi-mac.zip` next to it,
 5. replaces and relaunches the copy in `/Applications`, if there is one.
 
 > [!IMPORTANT]
@@ -90,7 +92,7 @@ Sources/Salchi/
 ├── Salchi.swift            Entry point
 ├── App/
 │   ├── AppDelegate.swift   Floating panel, menu-bar item, hover / resize / position logic
-│   ├── Edition.swift       Notion or local edition, read from Info.plist
+│   ├── Edition.swift       Where tasks live (Notion or this Mac): saved choice, or guessed on upgrade
 │   └── L10n.swift          Translations from ../locales, language choice, locale and RTL
 ├── Models/                 TodoItem, DueDate (+ formatting), Google Calendar links
 ├── Storage/                TaskBackend protocol, Notion and local backends, Keychain, settings
@@ -103,13 +105,15 @@ Sources/Salchi/
 flowchart LR
     V["SwiftUI views"] --> S["TodoStore"]
     S --> P{{"TaskBackend protocol"}}
-    P -- "With Notion" --> N["NotionBackend (Notion API)"]
-    P -- "No Notion" --> L["LocalBackend (tasks.json)"]
+    P -- "In Notion" --> N["NotionBackend (Notion API)"]
+    P -- "On this Mac" --> L["LocalBackend (tasks.json)"]
 ```
 
-- Both editions come from the same sources: `build_app.sh` writes `SalchiEdition` (`notion` or `local`) into
-  `Info.plist`, and `Edition.current` reads it at launch.
-- `TodoStore` only knows the `TaskBackend` protocol, so the interface is identical in both editions.
+- There is a single app. On first start the card asks for the language (`LanguageChooser`) and then where to keep
+  the tasks (`WelcomeView`); the choice is saved in `UserDefaults` (`edition`). Installs from 1.x skip the
+  question: a token in the Keychain means Notion, an existing `tasks.json` means this Mac.
+- `TodoStore` only knows the `TaskBackend` protocol, so the interface is identical either way. Switching in the
+  settings swaps the backend, optionally copying the open tasks across (skipping ones already there).
 - The cursor is polled rather than tracked with `NSTrackingArea`, which can miss the "mouse left" event while the
   window is being resized under the cursor.
 
@@ -124,7 +128,8 @@ flowchart LR
 | --- | --- |
 | Notion token | Keychain, item `com.claudia.salchi.notion` |
 | Notion list, position, pin | `UserDefaults` of the app |
-| Tasks (No Notion edition) | `~/Library/Application Support/Salchi/tasks.json` |
+| Where tasks live (`edition`) | `UserDefaults` of the app |
+| Tasks (when kept on this Mac) | `~/Library/Application Support/Salchi/tasks.json` |
 
 </details>
 

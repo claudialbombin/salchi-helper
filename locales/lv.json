@@ -68,5 +68,21 @@
   "dog.pending": "Jāizdara: {count}",
   "autostart.comment": "Tavs mazais taksis uzdevumiem",
   "language.choose": "Izvēlies valodu",
-  "language.continue": "Turpināt"
+  "language.continue": "Turpināt",
+  "welcome.title": "Sveiks! Es esmu Salchi 🐕",
+  "welcome.question": "Kur glabāt tavus uzdevumus? To vari jebkurā laikā mainīt ⚙ iestatījumos.",
+  "welcome.localDetail": "Bez konta un iestatīšanas: sāc uzreiz. Tavi uzdevumi paliek šeit.",
+  "welcome.notionDetail": "Tas pats saraksts visos tavos datoros un tālrunī. Vajadzīgs Notion konts.",
+  "storage.title": "Kur glabāt uzdevumus",
+  "storage.local": "Šajā datorā",
+  "storage.mac": "Šajā Mac",
+  "storage.notion": "Notion",
+  "storage.copyToNotion": "Kopēt manus neizpildītos uzdevumus ({count}) uz Notion (tie paliek arī tur, kur ir)",
+  "storage.copyToLocal": "Kopēt manus neizpildītos uzdevumus ({count}) uz šo datoru (tie paliek arī tur, kur ir)",
+  "storage.copyToMac": "Kopēt manus neizpildītos uzdevumus ({count}) uz šo Mac (tie paliek arī tur, kur ir)",
+  "storage.connect": "Savienot",
+  "storage.switch": "Mainīt",
+  "storage.copying": "Kopē uzdevumus…",
+  "storage.switching": "Maina…",
+  "errors.chooseStorage": "Vispirms izvēlies, kur glabāt uzdevumus."
 }

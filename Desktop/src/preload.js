@@ -66,4 +66,12 @@ contextBridge.exposeInMainWorld('salchi', {
    * @returns {Promise<{ ok: boolean, error?: string }>}
    */
   saveSettings: (form) => ipcRenderer.invoke('save-settings', form),
+
+  /**
+   * Chooses (or switches) where tasks are kept, optionally copying the open tasks across.
+   *
+   * @param {{ edition: 'notion' | 'local', copy?: boolean, token?: string, link?: string }} form
+   * @returns {Promise<{ ok: boolean, copied?: number, error?: string }>}
+   */
+  chooseEdition: (form) => ipcRenderer.invoke('choose-edition', form),
 });

@@ -68,5 +68,21 @@
   "dog.pending": "To do: {count}",
   "autostart.comment": "Your little dachshund for to-dos",
   "language.choose": "Choose your language",
-  "language.continue": "Continue"
+  "language.continue": "Continue",
+  "welcome.title": "Hi! I'm Salchi 🐕",
+  "welcome.question": "Where should I keep your tasks? You can change this any time in ⚙ settings.",
+  "welcome.localDetail": "No accounts or setup: start right away. Your tasks stay here.",
+  "welcome.notionDetail": "The same list on all your computers and your phone. You need a Notion account.",
+  "storage.title": "Where to keep your tasks",
+  "storage.local": "On this computer",
+  "storage.mac": "On this Mac",
+  "storage.notion": "In Notion",
+  "storage.copyToNotion": "Copy my open tasks ({count}) to Notion (they also stay where they are)",
+  "storage.copyToLocal": "Copy my open tasks ({count}) to this computer (they also stay where they are)",
+  "storage.copyToMac": "Copy my open tasks ({count}) to this Mac (they also stay where they are)",
+  "storage.connect": "Connect",
+  "storage.switch": "Switch",
+  "storage.copying": "Copying your tasks…",
+  "storage.switching": "Switching…",
+  "errors.chooseStorage": "Choose where to keep your tasks first."
 }

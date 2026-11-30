@@ -6,37 +6,37 @@
 
 <p align="center">
   Your tasks are saved in a <b>small file on this computer</b>. No account, no setup, nothing leaves your machine.<br>
-  <sub>Looking for the other edition? → <a href="../With%20Notion/">With Notion</a></sub>
+  <sub>Want the same list everywhere? You can switch to Notion any time in ⚙️ settings → <a href="../With%20Notion/">With Notion</a></sub>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-f7e2a0?style=flat-square&labelColor=3b2a1f" alt="Windows">
-  <img src="https://img.shields.io/badge/edition-No%20Notion-a36130?style=flat-square&labelColor=3b2a1f" alt="No Notion edition">
+  <img src="https://img.shields.io/badge/tasks-on%20this%20computer-a36130?style=flat-square&labelColor=3b2a1f" alt="Tasks on this computer">
   <img src="https://img.shields.io/badge/setup-1%20min-f7e2a0?style=flat-square&labelColor=3b2a1f" alt="Setup time">
 </p>
 
 ---
 
-### 📁 In this folder
-
-- `Salchi-Setup-sin-Notion.exe`: the installer
-- `README.md`: this guide
-
 ## 📥 Install
 
-1. Double-click **`Salchi-Setup-sin-Notion.exe`**.
+1. Download **[`Salchi-Setup.exe`](https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup.exe)** and double-click it.
 2. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**.
    This appears because the installer is not signed with a paid certificate; it only happens once.
 3. Pick Salchi's language in the menu that appears (yours is already selected) and press **OK**.
 4. That's it: no wizard, no admin password. A desktop shortcut and a Start-menu entry are created.
+5. The first time it opens, Salchi asks where to keep your tasks: choose **💾 On this computer**. That's all: you can start adding tasks.
 
 > [!NOTE]
 > Salchi appears in the bottom-right corner and in the notification area, and starts with Windows from now on (you can turn that off in ⚙️ settings).
 
+> [!TIP]
+> **Coming from version 1.x?** Run the new installer over the old version: Salchi recognises your saved tasks or
+> your Notion connection and skips the question.
+
 ## 🌍 Language
 
 Salchi speaks 46 languages, from English (US and UK), Spanish and French to Japanese, Arabic and Ukrainian.
-The installer asks which one you want. You can change it at any time in ⚙️ **Settings → Language**.
+The installer asks which one you want, before anything else. You can change it at any time in ⚙️ **Settings → Language**.
 
 ## 🐕 Using Salchi
 
@@ -75,10 +75,16 @@ Right-click a task with a date → **Add to Google Calendar**.
 Your browser opens Google Calendar with the event already filled in: title, day and time. Just press **Save**.
 
 > [!NOTE]
-> Automatic syncing needs the With Notion edition, because something has to run in the cloud while your computer is
+> Automatic syncing needs your tasks in Notion, because something has to run in the cloud while your computer is
 > off.
 
 <br clear="right">
+
+## 🔀 Switching between Notion and this computer
+
+Open ⚙️ settings and pick the other option under **Where to keep your tasks**. Salchi offers to **copy your open
+tasks** across: they are copied, not moved, so they also stay where they were, and tasks the other side already has
+are not copied twice. Nothing changes if Notion cannot be reached.
 
 ## 🔄 Update & uninstall
 

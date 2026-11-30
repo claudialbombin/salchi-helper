@@ -68,5 +68,21 @@
   "dog.pending": "Att göra: {count}",
   "autostart.comment": "Din lilla tax för att göra-listan",
   "language.choose": "Välj språk",
-  "language.continue": "Fortsätt"
+  "language.continue": "Fortsätt",
+  "welcome.title": "Hej! Jag heter Salchi 🐕",
+  "welcome.question": "Var ska jag spara dina uppgifter? Du kan ändra det när som helst i ⚙ inställningar.",
+  "welcome.localDetail": "Inget konto, ingen konfiguration: du kommer igång direkt. Dina uppgifter stannar här.",
+  "welcome.notionDetail": "Samma lista på alla dina datorer och i mobilen. Du behöver ett Notion-konto.",
+  "storage.title": "Var dina uppgifter sparas",
+  "storage.local": "På den här datorn",
+  "storage.mac": "På den här Macen",
+  "storage.notion": "I Notion",
+  "storage.copyToNotion": "Kopiera mina öppna uppgifter ({count}) till Notion (de finns också kvar där de är)",
+  "storage.copyToLocal": "Kopiera mina öppna uppgifter ({count}) till den här datorn (de finns också kvar där de är)",
+  "storage.copyToMac": "Kopiera mina öppna uppgifter ({count}) till den här Macen (de finns också kvar där de är)",
+  "storage.connect": "Anslut",
+  "storage.switch": "Byt",
+  "storage.copying": "Kopierar dina uppgifter…",
+  "storage.switching": "Byter…",
+  "errors.chooseStorage": "Välj först var dina uppgifter ska sparas."
 }
