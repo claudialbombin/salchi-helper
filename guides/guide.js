@@ -8,6 +8,7 @@
     'g.skip': 'Saltar al contenido',
     'g.home': '← salchi',
     'g.homeAria': 'Volver a la página de Salchi',
+    'g.get': 'Consigue Salchi',
     'g.install': '📥 Instalación',
     'g.first': '👋 La primera vez que lo abras',
     'g.firstIntro': 'Salchi te pregunta dos cosas, y luego ya puedes cambiarlas cuando quieras en ⚙️ ajustes:',

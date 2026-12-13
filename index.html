@@ -95,13 +95,13 @@
   }
   .main-header h1 { margin: 0; font-weight: 600; font-size: 64px; line-height: 1.1; }
   .introduction { margin: 12px 0 0; font-weight: 400; font-size: 20px; line-height: 26px; width: 50%; }
-  .open-button {
-    background: var(--btn); border: 6px solid var(--board-edge); border-radius: 100px;
-    color: var(--ink); font-family: "Lexend", sans-serif; font-weight: 500; font-size: 24px;
+  .open-button { /* the one filled button of the page */
+    background: var(--board-edge); border: 6px solid var(--board-edge); border-radius: 100px;
+    color: var(--paper); font-family: "Lexend", sans-serif; font-weight: 500; font-size: 24px;
     width: 30%; padding: 18px 0; margin-top: 24px; text-decoration: none; display: inline-block;
     transition: background .3s ease, transform .3s ease;
   }
-  .open-button:hover { background: var(--btn-hover); transform: translateY(-2px); }
+  .open-button:hover { background: var(--ink-soft); transform: translateY(-2px); }
   .scroll-hint {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 20px;
