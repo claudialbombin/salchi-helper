@@ -1,6 +1,6 @@
 # Créditos de imágenes y tipografías
 
-Origen de cada imagen del repositorio. «Por confirmar» significa que el repositorio no lo documenta de forma expresa.
+Origen de cada imagen del repositorio.
 
 | Archivo | Qué es | Origen | Licencia |
 | --- | --- | --- | --- |
@@ -13,10 +13,10 @@ Origen de cada imagen del repositorio. «Por confirmar» significa que el reposi
 | `assets/with-notion.svg` | Salchi con Notion | Ilustración SVG hecha a mano para Salchi, según `assets/README.md` | MIT, la del proyecto |
 | `assets/no-notion.svg` | Salchi sin Notion | Ilustración SVG hecha a mano para Salchi, según `assets/README.md` | MIT, la del proyecto |
 | `assets/share.png` | Imagen al compartir enlaces | Generada a partir de `assets/hero.svg` | MIT, la del proyecto |
-| `assets/icons/*` | Iconos de la web | Generados a partir de `Mac/Resources/Salchi.icns` | La del icono original |
-| `Mac/Resources/Salchi.icns` | Icono de la app | **Por confirmar** | **Por confirmar** |
-| `Desktop/build/icon.png`, `Desktop/build/icon.ico`, `Desktop/src/assets/icon.png` | Icono de la app | **Por confirmar** | **Por confirmar** |
-| `Desktop/src/assets/tray.png` | Icono de la bandeja del sistema | **Por confirmar** | **Por confirmar** |
+| `assets/icons/*` | Iconos de la web | Generados a partir de `Mac/Resources/Salchi.icns` | MIT, la del proyecto |
+| `Mac/Resources/Salchi.icns` | Icono de la app | Propio, de Claudia López Bombín | MIT, la del proyecto |
+| `Desktop/build/icon.png`, `Desktop/build/icon.ico`, `Desktop/src/assets/icon.png` | Icono de la app | Propio, de Claudia López Bombín | MIT, la del proyecto |
+| `Desktop/src/assets/tray.png` | Icono de la bandeja del sistema | Propio, de Claudia López Bombín | MIT, la del proyecto |
 
 El perro de la portada y el cursor en forma de huella son dibujos SVG escritos en `index.html`. Los emojis los pone el
 sistema de cada visitante. Los README muestran además insignias de shields.io, que no forman parte de la web.
