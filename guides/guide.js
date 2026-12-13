@@ -5,8 +5,10 @@
 (function () {
   var ES = {
     /* ---- shared by every guide ---- */
+    'g.skip': 'Saltar al contenido',
     'g.home': '← salchi',
     'g.homeAria': 'Volver a la página de Salchi',
+    'g.get': 'Consigue Salchi',
     'g.install': '📥 Instalación',
     'g.first': '👋 La primera vez que lo abras',
     'g.firstIntro': 'Salchi te pregunta dos cosas, y luego ya puedes cambiarlas cuando quieras en ⚙️ ajustes:',
@@ -143,6 +145,49 @@
     'linux.troubleTrayText': 'Instala la extensión de GNOME <i>AppIndicator and KStatusNotifierItem Support</i>. Ubuntu ya la trae.',
     'linux.troubleWayland': 'Se abre pero la ventana no se mueve en Wayland',
     'linux.troubleWaylandText': 'Salchi funciona a través de XWayland, que viene en todos los escritorios Wayland importantes. Comprueba que XWayland no esté desactivado en tu compositor.',
+
+    /* ---- page not found ---- */
+    'e.imgAlt': 'Salchi, un perro salchicha tecleando en un escritorio diminuto',
+    'e.title': 'Esta página no está',
+    'e.text': 'Salchi ha olfateado por todas partes y no la encuentra. Puede que el enlace sea antiguo o esté mal escrito.',
+    'e.back': 'Volver a Salchi',
+
+    /* ---- legal pages ---- */
+    'g.legal': 'Aviso legal',
+    'g.privacy': 'Privacidad',
+    'g.terms': 'Términos',
+    'p.title': 'Privacidad',
+    'x.draft': '<b>Borrador.</b> Este texto todavía no lo ha revisado un abogado. Última actualización: 13 de diciembre de 2026.',
+    'p.who': 'Quién es responsable',
+    'p.whoText': 'Claudia López Bombín, que hace Salchi como proyecto personal, gratuito y de código abierto. Contacto: [PENDIENTE: completar email de contacto].',
+    'p.site': 'Esta web',
+    'p.siteText': 'Esta web no pone cookies ni tiene analíticas, publicidad o formularios. Si eliges un idioma, tu navegador lo recuerda en su almacenamiento local (<code>salchi-lang</code>), solo para mostrarte la web en ese idioma. Se queda ahí hasta que borres los datos del sitio, y nunca se nos envía.',
+    'p.hosting': 'La web y las descargas están alojadas en GitHub, una empresa de Estados Unidos, que registra la dirección IP de los visitantes por seguridad. La base legal es el interés legítimo en que la web sea segura y esté disponible. GitHub decide cuánto tiempo guarda esos registros y nosotros no tenemos acceso a ellos: consulta su <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a> (en inglés).',
+    'p.contact': 'Si nos escribes',
+    'p.contactText': 'Tu dirección y tu mensaje se usan solo para responderte, porque nos lo has pedido. Se guardan durante [PENDIENTE: completar cuánto tiempo]. Los avisos que abras <a href="https://github.com/claudialbombin/salchi-helper/issues">en GitHub</a> son públicos: no incluyas datos personales en ellos.',
+    'p.app': 'La app Salchi',
+    'p.appLocal': '<b>En este ordenador:</b> tus tareas se guardan en un archivo de tu ordenador y Salchi no las envía a quien desarrolla la app. Si usas «Añadir a Google Calendar», los datos de esa tarea se envían a Google al abrirse el enlace.',
+    'p.appNotion': '<b>En Notion:</b> Salchi habla directamente con Notion usando el token que pegas, y guarda ese token en tu ordenador. Notion trata tus tareas según su propia política de privacidad. Si configuras el script opcional del calendario, funciona en tu propia cuenta de Google.',
+    'p.rights': 'Tus derechos',
+    'p.rightsText': 'Puedes pedir acceder a tus datos personales, corregirlos o suprimirlos, limitar su uso u oponerte a él, o recibir una copia para llevártela a otro sitio (portabilidad), escribiendo al contacto de arriba. Si estás en España, también puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos (AEPD)</a>.',
+    'a.title': 'Aviso legal',
+    'a.owner': 'Quién está detrás de esta web',
+    'a.ownerList': '<li><b>Titular:</b> Claudia López Bombín</li><li><b>NIF:</b> [PENDIENTE: completar, si es obligatorio]</li><li><b>Dirección:</b> [PENDIENTE: completar]</li><li><b>Email:</b> [PENDIENTE: completar email de contacto]</li>',
+    'a.what': 'Para qué sirve',
+    'a.whatText': 'Presenta Salchi, una app gratuita de tareas, y explica cómo instalarla y usarla. Aquí no se vende nada ni hay publicidad.',
+    'a.links': 'Otras webs',
+    'a.linksText': 'Algunos enlaces llevan a webs de otras empresas, como GitHub, Notion o Google. Cada una tiene sus propias condiciones y su política de privacidad. Salchi es un proyecto independiente y no está afiliado a ellas.',
+    'a.more': 'Más información',
+    'a.moreText': 'Consulta también <a href="../privacidad/">Privacidad</a> y <a href="../terminos/">Términos</a>.',
+    't.title': 'Términos y condiciones',
+    't.what': 'Qué ofrece',
+    't.whatText': 'Salchi es una app gratuita que mantiene tu lista de tareas a la vista en Mac, Windows y Linux. No hace falta registrarse ni pagar. Guardar las tareas en Notion necesita una cuenta de Notion, con sus propias condiciones.',
+    't.licence': 'Usarla y compartirla',
+    't.licenceText': 'Salchi se publica con la <a href="https://github.com/claudialbombin/salchi-helper/blob/main/LICENSE">licencia MIT</a> (en inglés): puedes usarla, copiarla, cambiarla y compartirla si conservas el aviso de autoría y de licencia. Las tipografías de la web tienen su propia licencia, la SIL Open Font License.',
+    't.asis': 'Sin garantías',
+    't.asisText': 'Salchi se ofrece tal cual. Puede tener fallos o dejar de actualizarse, así que guarda una copia de lo que sea importante. Nada de esto te quita los derechos que te da la ley.',
+    't.changes': 'Cambios y dudas',
+    't.changesText': 'Estos términos pueden cambiar; la fecha de arriba indica la última versión. Para dudas o fallos, escríbenos <a href="https://github.com/claudialbombin/salchi-helper/issues">en GitHub</a> (es público).',
   };
 
   var lang = 'en';
@@ -167,15 +212,24 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
+  }
+
+  /** Saves the language only when it was chosen (button or ?lang= link), never just for visiting. */
+  function remember() {
     try { localStorage.setItem('salchi-lang', lang); } catch (e) {}
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.dataset.lang); });
+    b.addEventListener('click', function () {
+      apply(b.dataset.lang);
+      remember();
+    });
   });
 
   // English unless ?lang=es is in the link or the visitor chose Spanish before (on any page).
-  var initial = new URLSearchParams(location.search).get('lang');
+  var fromLink = new URLSearchParams(location.search).get('lang');
+  var initial = fromLink;
   if (!initial) { try { initial = localStorage.getItem('salchi-lang'); } catch (e) {} }
   apply(initial || 'en');
+  if (fromLink) remember();
 })();

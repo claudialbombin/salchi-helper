@@ -3,12 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>salchi</title>
+<title>Salchi · your to-do list, always in sight</title>
 <meta name="description" content="Salchi is a tiny dachshund that floats above everything on your screen and keeps your to-do list in sight.">
-<link rel="icon" href="Desktop/build/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Josefin+Sans:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://claudialbombin.github.io/salchi-helper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salchi">
+<meta property="og:title" content="Salchi · your to-do list, always in sight">
+<meta property="og:description" content="Salchi is a tiny dachshund that floats above everything on your screen and keeps your to-do list in sight.">
+<meta property="og:url" content="https://claudialbombin.github.io/salchi-helper/">
+<meta property="og:image" content="https://claudialbombin.github.io/salchi-helper/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Salchi, a dachshund typing a to-do list at a tiny desk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdf1cf">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
+<link rel="preload" href="assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
   :root {
     --page: #fdf1cf;       /* warm cream page */
@@ -32,7 +46,13 @@
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%233b2a1f'%3E%3Cellipse cx='14' cy='19' rx='6' ry='5'/%3E%3Cellipse cx='6' cy='11' rx='2.6' ry='3.3'/%3E%3Cellipse cx='11' cy='6.5' rx='2.6' ry='3.3'/%3E%3Cellipse cx='17' cy='6.5' rx='2.6' ry='3.3'/%3E%3Cellipse cx='22' cy='11' rx='2.6' ry='3.3'/%3E%3C/g%3E%3C/svg%3E") 4 4, auto;
   }
   a, button, .sn-card { cursor: pointer; }
-  img { max-width: 100%; }
+  img { max-width: 100%; height: auto; }
+
+  /* keyboard users: jump past the menu, and always see where the focus is */
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 10px 18px; background: var(--paper); border: 4px solid var(--board-edge); border-radius: 100px; color: var(--ink); font: 500 16px "Lexend", sans-serif; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 4px solid #4e5aa8; outline-offset: 3px; }
+  .lang button:focus-visible { outline-offset: -4px; }
 
   /* ---------- top nav (back to my site) ---------- */
   .topnav {
@@ -42,6 +62,7 @@
   }
   .topnav a { color: var(--ink); text-decoration: none; transition: color .2s ease; }
   .topnav a:hover { color: var(--board-edge); }
+  .topnav a { display: inline-flex; align-items: center; min-height: 44px; }
   .topnav .home { font-weight: 600; }
   .topnav .links { display: flex; align-items: center; gap: 28px; font-weight: 500; }
 
@@ -90,13 +111,13 @@
   }
   .main-header h1 { margin: 0; font-weight: 600; font-size: 64px; line-height: 1.1; }
   .introduction { margin: 12px 0 0; font-weight: 400; font-size: 20px; line-height: 26px; width: 50%; }
-  .open-button {
-    background: var(--btn); border: 6px solid var(--board-edge); border-radius: 100px;
-    color: var(--ink); font-family: "Lexend", sans-serif; font-weight: 500; font-size: 24px;
+  .open-button { /* the one filled button of the page */
+    background: var(--board-edge); border: 6px solid var(--board-edge); border-radius: 100px;
+    color: var(--paper); font-family: "Lexend", sans-serif; font-weight: 500; font-size: 24px;
     width: 30%; padding: 18px 0; margin-top: 24px; text-decoration: none; display: inline-block;
     transition: background .3s ease, transform .3s ease;
   }
-  .open-button:hover { background: var(--btn-hover); transform: translateY(-2px); }
+  .open-button:hover { background: var(--ink-soft); transform: translateY(-2px); }
   .scroll-hint {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 20px;
@@ -278,7 +299,8 @@
     .dl a { font-size: 14px; border-width: 3px; padding: 6px 14px; }
     .small { font-size: 15px; line-height: 22px; }
     .topnav .links { gap: 12px; }
-    .lang button { font-size: 12px; padding: 3px 7px; }
+    .lang button { font-size: 13px; padding: 0; min-width: 40px; min-height: 38px; }
+    footer .legal a { display: inline-block; padding: 10px 4px; }
     .dl-main { gap: 10px; margin: 24px 24px 0; }
     .notes-os { margin: 18px 24px 0; }
     .dl-main a { font-size: 15px; padding: 8px 14px; border-width: 3px; }
@@ -290,9 +312,11 @@
     .path b { font-size: 19px; } .path span { font-size: 16px; line-height: 23px; } .path em { font-size: 14px; }
   }
 </style>
+<noscript><style>.reveal { transform: none; opacity: 1; } .lang { display: none; }</style></noscript>
 </head>
 <body>
 
+<a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
 <nav class="topnav">
   <a class="home" href="https://claudialbombin.github.io/" data-i18n="nav.home">← Claudia López</a>
   <div class="links">
@@ -305,6 +329,7 @@
   </div>
 </nav>
 
+<main id="content">
 <!-- ============ HERO ============ -->
 <div class="board-wrap">
   <div class="board" role="img" data-i18n-aria="hero.boardLabel" aria-label="A desk board with sticky notes pinned to it">
@@ -357,7 +382,7 @@
   Salchi is a tiny dachshund that sits on top of everything on your screen, typing away at its laptop.
   The sticky note on the laptop tells you how many tasks are left. Hover over it and the whole list opens.
 </div>
-<div class="figure reveal"><img src="assets/hero.svg" data-i18n-alt="img.hero" alt="Salchi, a dachshund typing your to-do list at a tiny desk"></div>
+<div class="figure reveal"><img src="assets/hero.svg" width="900" height="300" loading="lazy" data-i18n-alt="img.hero" alt="Salchi, a dachshund typing your to-do list at a tiny desk"></div>
 
 <h2 class="header-2 reveal" data-i18n="problem.title">The Problem</h2>
 <div class="overview reveal" data-i18n-html="problem.text">
@@ -388,10 +413,10 @@
   Click a card to see what each option gives you!
 </div>
 <div class="sn-row reveal" id="editions">
-  <div class="sn-card is-flipped" role="button" tabindex="0" data-i18n-aria="choice.notionAria" aria-label="Tasks in Notion, click to flip">
+  <div class="sn-card is-flipped" role="button" tabindex="0">
     <div class="sn-card-inner">
       <div class="sn-face sn-front">
-        <img src="assets/with-notion.svg" data-i18n-alt="img.withNotion" alt="The dachshund carrying a task between a laptop and a phone">
+        <img src="assets/with-notion.svg" width="820" height="300" loading="lazy" data-i18n-alt="img.withNotion" alt="The dachshund carrying a task between a laptop and a phone">
         <h3 data-i18n="choice.notion">In Notion</h3><p class="hint" data-i18n="choice.notionHint">your tasks live in a Notion database</p>
       </div>
       <div class="sn-face sn-back">
@@ -404,10 +429,10 @@
       </div>
     </div>
   </div>
-  <div class="sn-card is-flipped" role="button" tabindex="0" data-i18n-aria="choice.localAria" aria-label="Tasks on this computer, click to flip">
+  <div class="sn-card is-flipped" role="button" tabindex="0">
     <div class="sn-card-inner">
       <div class="sn-face sn-front">
-        <img src="assets/no-notion.svg" data-i18n-alt="img.noNotion" alt="The dachshund filing tasks into a box on this computer">
+        <img src="assets/no-notion.svg" width="820" height="300" loading="lazy" data-i18n-alt="img.noNotion" alt="The dachshund filing tasks into a box on this computer">
         <h3 data-i18n="choice.local">On this computer</h3><p class="hint" data-i18n="choice.localHint">your tasks stay in a small file on your computer</p>
       </div>
       <div class="sn-face sn-back">
@@ -431,19 +456,24 @@
     Dated tasks can show up in your Google Calendar. With Notion, a small script keeps a <i>Salchi 🐕</i> calendar in
     sync and removes tasks when you tick them off. Without Notion, right-click a dated task and add it in one click.
   </div>
-  <img class="art" src="assets/google-calendar.svg" data-i18n-alt="img.calendar" alt="The dachshund pinning a task to a calendar">
+  <img class="art" src="assets/google-calendar.svg" width="820" height="300" loading="lazy" data-i18n-alt="img.calendar" alt="The dachshund pinning a task to a calendar">
 </div>
 
 <!-- ============ DOWNLOAD ============ -->
 <h2 class="header-2 reveal" id="get-salchi" data-i18n="get.title">Get Your Salchi</h2>
 <div class="overview reveal" data-i18n="get.intro">One installer for your system. Everything else is chosen inside Salchi.</div>
-<div class="dl dl-main reveal" id="downloads"></div>
+<div class="dl dl-main reveal" id="downloads">
+  <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-mac.zip">🍎 Mac</a>
+  <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi-Setup.exe">🪟 Windows</a>
+  <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/salchi_amd64.deb">🐧 Linux (.deb)</a>
+  <a href="https://github.com/claudialbombin/salchi-helper/releases/latest/download/Salchi.AppImage">🐧 Linux (AppImage)</a>
+</div>
 <ul class="small notes-os reveal">
   <li><a href="guides/mac/">Mac</a> · <span data-i18n="note.mac">macOS 13 or later. Drag it to Applications. If macOS blocks it: System Settings → Privacy &amp; Security → Open Anyway.</span></li>
   <li><a href="guides/windows/">Windows</a> · <span data-i18n="note.windows">Windows 10 and 11. If SmartScreen appears: More info → Run anyway.</span></li>
   <li><a href="guides/linux/">Linux</a> · <span data-i18n="note.linux">Ubuntu, Debian or Mint: use the .deb. On any other distro, make the AppImage executable and double-click it.</span></li>
 </ul>
-<div class="figure reveal"><img id="osArt" src="assets/mac.svg" alt=""></div>
+<div class="figure reveal"><img id="osArt" src="assets/mac.svg" width="820" height="300" loading="lazy" alt=""></div>
 
 <h3 class="header-3 reveal" data-i18n="get.thenTitle">Then, the first time it opens</h3>
 <div class="steps reveal">
@@ -474,7 +504,7 @@
     <li>• <b>Calendar sync</b> in Google Apps Script, mirroring dated Notion tasks into Google Calendar</li>
   </ul>
 </div>
-<div class="figure reveal"><img src="assets/workshop.svg" data-i18n-alt="img.workshop" alt="The dachshund with a hard hat, building Salchi among spinning gears"></div>
+<div class="figure reveal"><img src="assets/workshop.svg" width="820" height="300" loading="lazy" data-i18n-alt="img.workshop" alt="The dachshund with a hard hat, building Salchi among spinning gears"></div>
 
 <h2 class="header-2 reveal" data-i18n="design.title">Design Choices</h2>
 <div class="overview reveal" data-i18n-html="design.text">
@@ -491,15 +521,19 @@
   <a href="https://github.com/claudialbombin/salchi-helper/issues" style="color: inherit">send them my way</a> :)
 </div>
 
+</main>
+
 <footer>
   <p><a href="https://github.com/claudialbombin/salchi-helper" data-i18n="footer.github">Salchi on GitHub</a></p>
   <p data-i18n="footer.made">Made with 💛 by Claudia López Bombín · no dachshunds were harmed in the making of this app</p>
+  <p class="legal"><a href="aviso-legal/" data-i18n="footer.legal">Legal notice</a> · <a href="privacidad/" data-i18n="footer.privacy">Privacy</a> · <a href="terminos/" data-i18n="footer.terms">Terms</a></p>
 </footer>
 
 <script>
   /* ------------------------------------------------------------ texts (English by default) */
   var T = {
     es: {
+      'nav.skip': 'Saltar al contenido',
       'nav.home': '← Claudia López',
       'nav.download': 'Descargar',
       'hero.boardLabel': 'Un tablero de corcho con notas adhesivas clavadas',
@@ -537,8 +571,6 @@
       'desk.text': 'Pasa el ratón por encima de Salchi y se abre la lista; aléjate y se vuelve a plegar. Fíjala 📌 cuando quieras que se quede abierta.<br><br>Ponle día a cualquier tarea, y hora si quieres. <b>Las atrasadas se ponen en rojo y las de hoy en naranja</b>, y la lista se ordena sola.',
       'choice.title': 'Tu idioma, a tu manera',
       'choice.text': 'La primera vez que abres Salchi, te pregunta <b>tu idioma</b> (habla 46) y después <b>dónde guardar tus tareas</b>. Puedes cambiar las dos cosas cuando quieras, y al cambiar de sitio Salchi se ofrece a copiar tus tareas. ¡Toca una tarjeta para ver qué te da cada opción!',
-      'choice.notionAria': 'Tareas en Notion, toca para darle la vuelta',
-      'choice.localAria': 'Tareas en este ordenador, toca para darle la vuelta',
       'img.withNotion': 'El perro salchicha llevando una tarea entre un portátil y un móvil',
       'img.noNotion': 'El perro salchicha guardando tareas en una caja de este ordenador',
       'choice.notion': 'En Notion',
@@ -577,23 +609,14 @@
       'design.text': '<ul><li>• <b>Una app por sistema.</b> Primero el idioma, después dónde viven las tareas; el resto de la app habla con un único "almacén de tareas" que tiene una versión de Notion y otra de archivo local.</li><li>• <b>Cambios al instante.</b> Añadir, tachar o poner fecha a una tarea se ve en el momento, y se deshace si no se puede guardar.</li><li>• <b>Un hover que nunca se atasca.</b> La ventana crece y encoge bajo el cursor, así que las apps vigilan el cursor por su cuenta en vez de fiarse solo de los eventos de entrar y salir.</li><li>• <b>Probado de principio a fin.</b> La app de escritorio tiene tests automáticos que manejan la interfaz real contra un Notion de mentira.</li></ul>',
       'thanks': '¡Gracias por conocer a Salchi! Si tienes ideas, comentarios o encuentras algún fallo, <a href="https://github.com/claudialbombin/salchi-helper/issues" style="color: inherit">cuéntamelo</a> :)',
       'footer.github': 'Salchi en GitHub',
+      'footer.legal': 'Aviso legal',
+      'footer.privacy': 'Privacidad',
+      'footer.terms': 'Términos',
       'footer.made': 'Hecho con 💛 por Claudia López Bombín · ningún perro salchicha sufrió daños durante el desarrollo de esta app',
-      'os.mac': '🍎 Mac', 'os.windows': '🪟 Windows', 'os.linux': '🐧 Linux (.deb)', 'os.appimage': '🐧 Linux (AppImage)',
-    },
-    en: {
-      'os.mac': '🍎 Mac', 'os.windows': '🪟 Windows', 'os.linux': '🐧 Linux (.deb)', 'os.appimage': '🐧 Linux (AppImage)',
     },
   };
 
-  /* ------------------------------------------------------------ downloads */
-  var RELEASE = 'https://github.com/claudialbombin/salchi-helper/releases/latest/download/';
-  var SYSTEMS = {
-    mac:      { file: 'Salchi-mac.zip',   label: 'os.mac',      art: 'assets/mac.svg' },
-    windows:  { file: 'Salchi-Setup.exe', label: 'os.windows',  art: 'assets/windows.svg' },
-    linux:    { file: 'salchi_amd64.deb', label: 'os.linux',    art: 'assets/linux.svg' },
-    appimage: { file: 'Salchi.AppImage',  label: 'os.appimage', art: 'assets/linux.svg' },
-  };
-
+  /* ------------------------------------------------------------ the drawing for the visitor's system */
   /** @returns {'mac' | 'windows' | 'linux' | null} The visitor's system, or null on phones and unknowns. */
   function detectSystem() {
     var ua = navigator.userAgent || '';
@@ -604,32 +627,18 @@
     if (/Linux|X11|CrOS/i.test(platform)) return 'linux';
     return null;
   }
-  var detected = detectSystem();
-
-  /** The four files, always, all alike. */
-  function renderDownloads() {
-    var list = document.getElementById('downloads');
-    list.textContent = '';
-    Object.keys(SYSTEMS).forEach(function (key) {
-      var a = document.createElement('a');
-      a.href = RELEASE + SYSTEMS[key].file;
-      a.textContent = t(SYSTEMS[key].label);
-      list.appendChild(a);
-    });
-
-    var mine = SYSTEMS[detected || 'mac'];
-    document.getElementById('osArt').src = mine.art;
-  }
+  document.getElementById('osArt').src = 'assets/' + (detectSystem() || 'mac') + '.svg';
 
   /* ------------------------------------------------------------ language */
   var lang = 'en';
 
-  /** English lives in the HTML itself; only extra strings are in T.en. */
-  function t(key) { return (T[lang] && T[lang][key]) || T.en[key] || key; }
+  /** English lives in the HTML itself. */
+  function t(key) { return (T[lang] && T[lang][key]) || key; }
 
   function setLanguage(next) {
     lang = next === 'es' ? 'es' : 'en';
     document.documentElement.lang = lang;
+    document.title = lang === 'es' ? 'Salchi · tu lista de tareas, siempre a la vista' : 'Salchi · your to-do list, always in sight';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       if (!('en' in el.dataset)) el.dataset.en = el.textContent;
       el.textContent = lang === 'en' ? el.dataset.en : t(el.dataset.i18n);
@@ -649,18 +658,26 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
-    renderDownloads();
+  }
+
+  /** Saves the language only when it was chosen (button or ?lang= link), never just for visiting. */
+  function remember() {
     try { localStorage.setItem('salchi-lang', lang); } catch (e) {}
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { setLanguage(b.dataset.lang); });
+    b.addEventListener('click', function () {
+      setLanguage(b.dataset.lang);
+      remember();
+    });
   });
 
   // English unless ?lang=es is in the link or the visitor chose Spanish before.
-  var initial = new URLSearchParams(location.search).get('lang');
+  var fromLink = new URLSearchParams(location.search).get('lang');
+  var initial = fromLink;
   if (!initial) { try { initial = localStorage.getItem('salchi-lang'); } catch (e) {} }
   setLanguage(initial || 'en');
+  if (fromLink) remember();
 
   /* ------------------------------------------------------------ scroll reveal */
   function reveal() {

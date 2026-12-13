@@ -1,0 +1,5 @@
+/* The site's fonts, served from here so that visiting it makes no request to Google.
+   Variable fonts, Latin subset (enough for English and Spanish). Licences: OFL-*.txt. */
+@font-face { font-family: "Lexend"; font-weight: 400 600; font-display: swap; src: url("lexend.woff2") format("woff2"); }
+@font-face { font-family: "Josefin Sans"; font-weight: 500 600; font-display: swap; src: url("josefin-sans.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 400 500; font-display: swap; src: url("jost.woff2") format("woff2"); }
