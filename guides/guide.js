@@ -145,6 +145,12 @@
     'linux.troubleTrayText': 'Instala la extensión de GNOME <i>AppIndicator and KStatusNotifierItem Support</i>. Ubuntu ya la trae.',
     'linux.troubleWayland': 'Se abre pero la ventana no se mueve en Wayland',
     'linux.troubleWaylandText': 'Salchi funciona a través de XWayland, que viene en todos los escritorios Wayland importantes. Comprueba que XWayland no esté desactivado en tu compositor.',
+
+    /* ---- page not found ---- */
+    'e.imgAlt': 'Salchi, un perro salchicha tecleando en un escritorio diminuto',
+    'e.title': 'Esta página no está',
+    'e.text': 'Salchi ha olfateado por todas partes y no la encuentra. Puede que el enlace sea antiguo o esté mal escrito.',
+    'e.back': 'Volver a Salchi',
   };
 
   var lang = 'en';
