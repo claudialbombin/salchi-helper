@@ -151,6 +151,21 @@
     'e.title': 'Esta página no está',
     'e.text': 'Salchi ha olfateado por todas partes y no la encuentra. Puede que el enlace sea antiguo o esté mal escrito.',
     'e.back': 'Volver a Salchi',
+
+    /* ---- privacy ---- */
+    'p.title': 'Privacidad',
+    'p.draft': '<b>Borrador.</b> Este texto todavía no lo ha revisado un abogado. Última actualización: 13 de diciembre de 2026.',
+    'p.who': 'Quién es responsable',
+    'p.whoText': 'Salchi es un proyecto personal, gratuito y de código abierto de Claudia López Bombín. Contacto: [RELLENAR: email de contacto].',
+    'p.site': 'Esta web',
+    'p.siteText': 'Esta web no pone cookies ni tiene analíticas, publicidad o formularios. Si eliges un idioma, tu navegador lo recuerda en su almacenamiento local (<code>salchi-lang</code>). Solo sirve para mostrarte la web en ese idioma, y puedes borrarlo eliminando los datos del sitio.',
+    'p.hosting': 'La web y las descargas están alojadas en GitHub, que registra la dirección IP de los visitantes por seguridad. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a> (en inglés).',
+    'p.app': 'La app Salchi',
+    'p.appLocal': '<b>En este ordenador:</b> tus tareas se guardan en un archivo de tu ordenador y Salchi no las envía a quien desarrolla la app. Si usas «Añadir a Google Calendar», los datos de esa tarea se envían a Google al abrirse el enlace.',
+    'p.appNotion': '<b>En Notion:</b> Salchi habla directamente con Notion usando el token que pegas, y guarda ese token en tu ordenador. Notion trata tus tareas según su propia política de privacidad. Si configuras el script opcional del calendario, funciona en tu propia cuenta de Google.',
+    'p.rights': 'Tus derechos',
+    'p.rightsText': 'Puedes preguntar por tus datos personales, o pedir acceder a ellos, corregirlos o borrarlos, escribiendo al contacto de arriba. Si estás en España, también puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos (AEPD)</a>.',
+    'g.privacy': 'Privacidad',
   };
 
   var lang = 'en';
