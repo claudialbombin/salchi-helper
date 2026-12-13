@@ -16,7 +16,7 @@ body {
   font-family: "Jost", "Futura", sans-serif; font-size: 20px; line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; }
+img { max-width: 100%; height: auto; }
 a { color: var(--ink-soft); }
 code, kbd {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .85em;
