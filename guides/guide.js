@@ -5,6 +5,7 @@
 (function () {
   var ES = {
     /* ---- shared by every guide ---- */
+    'g.skip': 'Saltar al contenido',
     'g.home': '← salchi',
     'g.homeAria': 'Volver a la página de Salchi',
     'g.install': '📥 Instalación',
@@ -167,15 +168,24 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
+  }
+
+  /** Saves the language only when it was chosen (button or ?lang= link), never just for visiting. */
+  function remember() {
     try { localStorage.setItem('salchi-lang', lang); } catch (e) {}
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.dataset.lang); });
+    b.addEventListener('click', function () {
+      apply(b.dataset.lang);
+      remember();
+    });
   });
 
   // English unless ?lang=es is in the link or the visitor chose Spanish before (on any page).
-  var initial = new URLSearchParams(location.search).get('lang');
+  var fromLink = new URLSearchParams(location.search).get('lang');
+  var initial = fromLink;
   if (!initial) { try { initial = localStorage.getItem('salchi-lang'); } catch (e) {} }
   apply(initial || 'en');
+  if (fromLink) remember();
 })();
